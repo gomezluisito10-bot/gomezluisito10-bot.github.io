@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monte Lumbre Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/poster-hero.webp">
+<style>
+/* VOICE: warm, crafted, proud of the place — specialty coffee from a Salvadoran volcano.
+   IDEA: a film you scroll — dawn over a smoking volcano, down into the coffee rows, the harvest, the cup.
+   PICTURE: real footage and photos (Pexels), scroll-scrubbed and revealed like curtains; drawn coffee leaves frame the front.
+   COLOUR and TYPE: dark roast #1c110c ground, crema #f3e6d3 text, cherry red #d0452c accent; Anton + DM Sans.
+   LAYOUT: pinned scroll film → coffees with real bags → visit → reserve form with live "row saved" preview → footer. */
+:root{color-scheme:dark;--bg:#1c110c;--bg2:#24160f;--ink:#f3e6d3;--muted:#c9b39b;--cherry:#d0452c;--line:rgba(243,230,211,.16);--ease:cubic-bezier(.25,.75,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.big{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px/1 "DM Sans",sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--ink);color:var(--ink);background:transparent;transition:transform .4s var(--ease),background .3s}
+.btn.solid{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid #ffb48f;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(4vw,16px);background:linear-gradient(rgba(20,11,7,.7),rgba(20,11,7,0))}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,sans-serif;font-size:22px;letter-spacing:.02em}
+.brand svg{width:34px;height:auto}
+.links{display:flex;align-items:center;gap:clamp(12px,2.4vw,28px);font-weight:500;font-size:15px}
+.links a{text-decoration:none;opacity:.92}
+.links .btn{min-height:42px;padding:0 18px;font-size:14px}
+.nav{transition:background .3s,box-shadow .3s}
+.nav.past{background:rgba(20,11,7,.9);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+@media(max-width:700px){.links a:not(.btn){display:none}}
+</style>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Monte Lumbre Coffee, top of page">
+    <svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 30 L18 9 Q24 4 30 9 L46 30Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="5" r="3.2" fill="#d0452c"/></svg>
+    Monte Lumbre
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#coffees">Coffees</a>
+    <a href="#visit">Visit</a>
+    <a class="btn solid" href="#reserve">Reserve a tasting</a>
+  </nav>
+</header>
+
+<style>
+#story{position:relative;height:540vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#140b07}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:clip-path}
+.scene .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 55%}
+.scene picture{position:absolute;inset:0}
+.scene .dim{position:absolute;inset:0;background:#0e0805;opacity:0;pointer-events:none}
+#sc-hero .m{object-position:50% 38%;transform-origin:50% 45%}
+#sc-cup{background:#0f0906}
+#sc-cup .m{object-position:66% 50%;transform-origin:66% 60%;filter:brightness(.9) saturate(1.05)}
+#sc-harvest .m{object-position:50% 30%}
+.shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(14,8,5,.74) 0%,rgba(14,8,5,.42) 34%,rgba(14,8,5,0) 60%),
+  linear-gradient(180deg,rgba(14,8,5,.5) 0%,rgba(14,8,5,0) 24%),
+  linear-gradient(0deg,rgba(14,8,5,.55) 0%,rgba(14,8,5,0) 28%)}
+.leaves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform;overflow:visible}
+.leaves.l{transform-origin:0 100%}.leaves.r{transform-origin:100% 100%}
+.beat{position:absolute;left:max(5vw,18px);right:max(5vw,18px);top:clamp(92px,15vh,160px);max-width:640px;z-index:10;pointer-events:none}
+.beat.center{left:50%;transform:translateX(-50%);text-align:center;width:min(680px,90vw);right:auto;top:clamp(84px,11vh,120px)}
+.beat.center h2{font-size:clamp(44px,6vw,88px)}
+.beat .fx{opacity:0;transform:translateY(16px);transition:opacity .35s ease-out,transform .6s var(--ease)}
+.beat.on{pointer-events:auto}
+.beat.on .fx{opacity:1;transform:none}
+.beat.on .d1{transition-delay:.06s}.beat.on .d2{transition-delay:.12s}
+.beat h1,.beat h2{font-size:clamp(52px,8.4vw,118px);color:var(--ink);filter:drop-shadow(0 2px 22px rgba(14,8,5,.5))}
+.beat.off-hero h1{opacity:0;transition:opacity .4s}
+.beat p.copy{font-size:clamp(16px,1.35vw,18px);max-width:34em;margin:16px 0 22px;color:#f1e2cf;text-shadow:0 1px 14px rgba(14,8,5,.6)}
+.beat.center p.copy{margin-inline:auto}
+.mask{display:block;overflow:hidden;padding-top:.04em;margin-bottom:-.06em}
+.mask>span{display:block;transform:translateY(105%);transition:transform 1s var(--ease)}
+.loaded .mask>span{transform:none}.loaded .mask+.mask>span{transition-delay:.08s}
+.beat.off-hero .mask>span{transform:translateY(105%);transition:transform .45s var(--ease)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.beat.center .cta{justify-content:center}
+.tag{position:absolute;right:max(4vw,16px);bottom:18px;z-index:12;font-size:12px;color:#f3e6d3;background:rgba(20,11,7,.55);border:1px solid var(--line);padding:6px 12px;border-radius:99px;backdrop-filter:blur(4px)}
+.hint{position:absolute;left:max(5vw,18px);bottom:22px;z-index:12;display:flex;align-items:center;gap:10px;font-size:13px;color:#f3e6d3;opacity:.85;transition:opacity .4s}
+.hint i{width:22px;height:34px;border:1.5px solid currentColor;border-radius:12px;position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(8px);opacity:.3}}
+@media(max-aspect-ratio:9/10){
+  #sc-hero .m{object-position:47% 40%;transform-origin:50% 0}
+  #sc-cup .m{top:auto;bottom:0;height:62%;object-position:78% 50%;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}}
+.load{position:absolute;left:0;right:0;top:0;height:2px;z-index:31;background:var(--cherry);transform-origin:0 50%;transform:scaleX(0);transition:transform .3s,opacity .6s}
+@media(max-width:600px){.beat{top:84px}.beat h1,.beat h2{font-size:clamp(44px,15vw,72px)}.beat.center h2{font-size:clamp(40px,12vw,60px)}.hint{display:none}
+  .shade{background:linear-gradient(180deg,rgba(14,8,5,.8) 0%,rgba(14,8,5,.45) 42%,rgba(14,8,5,0) 66%),linear-gradient(0deg,rgba(14,8,5,.5) 0%,rgba(14,8,5,0) 25%)}}
+</style>
+<section id="story" aria-label="From the volcano to your cup">
+  <div class="stage" id="top">
+    <div class="scene" id="sc-hero">
+      <video class="m" id="v-hero" muted playsinline preload="none" poster="media/poster-hero.webp" aria-hidden="true"></video>
+      <div class="dim"></div>
+    </div>
+    <div class="scene" id="sc-farm" style="clip-path:inset(100% 0 0 0)">
+      <video class="m" id="v-farm" muted playsinline loop preload="none" poster="media/poster-farm.webp" data-src="media/farm-rows.mp4" aria-hidden="true"></video>
+      <div class="dim"></div>
+    </div>
+    <div class="scene" id="sc-harvest" style="clip-path:inset(100% 0 0 0)">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="media/cherries-tall.webp">
+        <img class="m" src="media/harvest.webp" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="dim"></div>
+    </div>
+    <div class="scene" id="sc-cup" style="clip-path:inset(100% 0 0 0)">
+      <video class="m" id="v-cup" muted playsinline loop preload="none" poster="media/poster-cup.webp" data-src="media/cup-steam.mp4" aria-hidden="true"></video>
+    </div>
+    <div class="shade"></div>
+
+    <svg class="leaves l" id="lv-l" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5d8f45"/><stop offset=".55" stop-color="#2f5a26"/><stop offset="1" stop-color="#173315"/></linearGradient>
+        <linearGradient id="leafG2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3f6e31"/><stop offset="1" stop-color="#1a3617"/></linearGradient>
+        <radialGradient id="cherryG" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff9a78"/><stop offset=".4" stop-color="#d0452c"/><stop offset="1" stop-color="#6e170e"/></radialGradient>
+        <filter id="ds" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#0a0503" flood-opacity=".55"/></filter>
+        <filter id="dof" x="-20%" y="-20%" width="140%" height="160%"><feGaussianBlur stdDeviation="3"/><feDropShadow dx="0" dy="22" stdDeviation="20" flood-color="#0a0503" flood-opacity=".5"/></filter>
+        <g id="leaf">
+          <path d="M0 0 C40 -40 132 -42 190 -4 C132 36 44 40 0 0Z" fill="url(#leafG)"/>
+          <path d="M0 0 C60 -30 140 -26 190 -4" fill="none" stroke="#a9cf86" stroke-opacity=".35" stroke-width="2"/>
+          <path d="M6 0 C70 -6 126 -6 184 -4" stroke="#b5d98f" stroke-opacity=".55" stroke-width="3" fill="none"/>
+          <g stroke="#a9cf86" stroke-opacity=".28" stroke-width="1.6" fill="none"><path d="M44 -2 C56 -16 66 -22 76 -26"/><path d="M84 -4 C96 -18 108 -24 120 -26"/><path d="M124 -4 C134 -14 144 -18 154 -20"/><path d="M50 0 C62 12 72 18 84 22"/><path d="M92 -2 C104 10 116 16 128 18"/><path d="M132 -4 C142 6 150 10 160 12"/></g>
+        </g>
+        <g id="leafB">
+          <path d="M0 0 C40 -40 132 -42 190 -4 C132 36 44 40 0 0Z" fill="url(#leafG2)"/>
+          <path d="M6 0 C70 -6 126 -6 184 -4" stroke="#9cc57c" stroke-opacity=".4" stroke-width="3" fill="none"/>
+        </g>
+        <g id="cherries">
+          <circle r="15" cx="0" cy="0" fill="url(#cherryG)"/><circle r="14" cx="24" cy="6" fill="url(#cherryG)"/><circle r="13" cx="9" cy="24" fill="url(#cherryG)"/><circle r="12" cx="-18" cy="14" fill="url(#cherryG)"/>
+          <g fill="#fff" fill-opacity=".55"><circle r="3.4" cx="-5" cy="-6"/><circle r="3" cx="19" cy="0"/><circle r="2.8" cx="5" cy="18"/><circle r="2.6" cx="-22" cy="9"/></g>
+        </g>
+      </defs>
+      <g filter="url(#ds)">
+        <use href="#leafB" transform="translate(-60 700) rotate(-34) scale(1.5)"/>
+        <use href="#leaf" transform="translate(-40 760) rotate(-22) scale(1.7)"/>
+        <use href="#leaf" transform="translate(40 900) rotate(-50) scale(1.55)"/>
+        <use href="#leafB" transform="translate(150 890) rotate(-72) scale(1.25)"/>
+        <use href="#cherries" transform="translate(220 806) scale(1.45)"/>
+        <use href="#cherries" transform="translate(305 866) scale(1.1)"/>
+      </g>
+      <g filter="url(#dof)"><use href="#leaf" transform="translate(-50 880) rotate(-6) scale(2.2)"/></g>
+    </svg>
+    <svg class="leaves r" id="lv-r" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g filter="url(#ds)">
+        <use href="#leafB" transform="translate(1660 690) rotate(212) scale(1.5)"/>
+        <use href="#leaf" transform="translate(1640 742) rotate(203) scale(1.75)"/>
+        <use href="#leaf" transform="translate(1560 905) rotate(228) scale(1.5)"/>
+        <use href="#leafB" transform="translate(1450 892) rotate(250) scale(1.25)"/>
+        <use href="#cherries" transform="translate(1385 812) scale(1.5)"/>
+        <use href="#cherries" transform="translate(1296 872) scale(1.15)"/>
+      </g>
+      <g filter="url(#dof)"><use href="#leaf" transform="translate(1650 880) rotate(186) scale(2.3)"/></g>
+    </svg>
+
+    <div class="beat on" data-beat="hero" id="b-hero">
+      <p class="eyebrow fx">Single-origin coffee · El Salvador</p>
+      <h1 class="big" aria-label="Grown on a volcano."><span class="mask"><span>Grown on</span></span><span class="mask"><span>a volcano.</span></span></h1>
+      <p class="copy fx d1">Coffee from the shaded slopes of a Salvadoran volcano, roasted every Thursday and poured the same week.</p>
+      <div class="cta fx d2"><a class="btn solid" href="#reserve">Reserve a tasting</a><a class="btn" href="#coffees">See the coffees</a></div>
+    </div>
+    <div class="beat" data-beat="farm">
+      <p class="eyebrow fx">The farm</p>
+      <h2 class="big fx">1,450 m above the sea.</h2>
+      <p class="copy fx d1">Volcanic ash keeps the soil rich and loose. Shade trees slow the ripening, and slow ripening is where the sweetness comes from.</p>
+    </div>
+    <div class="beat" data-beat="harvest">
+      <p class="eyebrow fx">The harvest</p>
+      <h2 class="big fx">Picked red. One by one.</h2>
+      <p class="copy fx d1">Only ripe cherries go in the basket. Our pickers pass each row up to five times a season.</p>
+    </div>
+    <div class="beat center" data-beat="cup">
+      <p class="eyebrow fx">Monte Lumbre Coffee</p>
+      <h2 class="big fx">Your cup is ready.</h2>
+      <div class="cta fx d1"><a class="btn solid" href="#reserve">Reserve a tasting</a></div>
+    </div>
+
+    <div class="hint" id="hint"><i aria-hidden="true"></i>Scroll down the volcano</div>
+    <div class="tag">Concept project · not a real business</div>
+    <div class="load" id="load"></div>
+  </div>
+</section>
+
+<style>
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.band h2.title{font-size:clamp(40px,5.6vw,72px);margin-bottom:12px}
+.lede{color:var(--muted);max-width:40em;margin:0 0 36px;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:14px 14px 22px;display:flex;flex-direction:column;gap:14px}
+.card .ph{border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#2d1c13}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.card:hover .ph img{transform:scale(1.04)}
+.card .body{display:flex;flex-direction:column;gap:14px;padding:0 10px;flex:1}
+.card h3{font-family:Anton,sans-serif;font-weight:400;font-size:30px;line-height:1;margin:0;text-transform:uppercase}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0;font-size:14px}
+.facts dt{color:var(--muted)}.facts dd{margin:0}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.notes li{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(243,230,211,.08);border:1px solid var(--line)}
+.roast{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.roast .bar{height:8px;border-radius:99px;background:rgba(243,230,211,.1);overflow:hidden}
+.roast .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c9894f,#6b3418)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:6px}
+.price{font-family:Anton,sans-serif;font-size:30px;white-space:nowrap}
+.price small{font:500 13px "DM Sans",sans-serif;color:var(--muted);margin-left:6px}
+.sample{font-size:13px;color:var(--muted);margin-top:16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr);max-width:520px}}
+</style>
+<section class="band" id="coffees" aria-labelledby="coffees-title">
+  <div class="wrap">
+    <p class="eyebrow">This season</p>
+    <h2 class="big title" id="coffees-title">Three coffees. One volcano.</h2>
+    <p class="lede">Every bag is roasted to order on Thursday and labelled with the lot it came from.</p>
+    <div class="cards" id="cards"></div>
+    <p class="sample">Sample menu and prices for a concept project. Bag labels are mock-ups added to stock photos.</p>
+  </div>
+</section>
+
+<style>
+#visit{background:var(--bg2);border-block:1px solid var(--line)}
+.visit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:10px 24px;margin:0;font-size:17px}
+.hours dt{color:var(--muted)}.hours dd{margin:0}
+.visit figure{margin:0}
+.visit figure .ph{border-radius:20px;overflow:hidden;aspect-ratio:3/2;background:#2d1c13}
+.visit figure img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08);transition:transform 1.6s var(--ease)}
+.visit figure.in img{transform:none}
+.visit figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:800px){.visit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="visit" aria-labelledby="visit-title">
+  <div class="wrap visit">
+    <div>
+      <p class="eyebrow">Visit the farm café</p>
+      <h2 class="big title" id="visit-title">Coffee where it grows.</h2>
+      <p class="lede">A tasting takes about an hour: a walk through the terraces, a look at the drying beds and three cups side by side.</p>
+      <dl class="hours">
+        <dt>Thursday – Sunday</dt><dd>8:00 – 17:00</dd>
+        <dt>Guided tastings</dt><dd>10:00 and 14:00</dd>
+        <dt>Where</dt><dd>Ruta de las Flores, western El Salvador</dd>
+      </dl>
+    </div>
+    <figure id="visitFig">
+      <div class="ph"><img src="media/izalco-dawn.webp" alt="Izalco volcano at dawn above green hills in western El Salvador" loading="lazy" decoding="async"></div>
+      <figcaption>Izalco volcano at dawn, western El Salvador.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+.reserve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:start}
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:500;font-size:15px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+input,select,textarea{font:16px "DM Sans",sans-serif;color:var(--ink);background:#2a1a12;border:1px solid rgba(243,230,211,.25);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.err{color:#ffb48f;font-size:14px;min-height:1.2em;margin:0}
+.side{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px}
+.side h3{font-size:20px;margin:0 0 4px}
+.side .muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+.steps{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;font-size:15px}
+.steps svg{width:40px;height:40px}
+.sheet{border:1px solid rgba(243,230,211,.22);border-radius:12px;overflow:hidden;font-size:13px}
+.sheet .bar{background:#1f6f43;color:#fff;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between}
+.sheet table{width:100%;border-collapse:collapse;background:#fbf7f1;color:#2a1a12;table-layout:fixed}
+.sheet th,.sheet td{border:1px solid #e3dccf;padding:7px 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet th{background:#efe8dc;font-weight:700;font-size:12px}
+.sheet td.ghost{color:#a99c8a}
+.sheet tr.new td{background:#fff3c4;transition:background 1.2s}
+.done{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:28px}
+.done h3{font-family:Anton,sans-serif;font-weight:400;font-size:40px;margin:0 0 8px;text-transform:uppercase}
+.done.show{display:block}
+@media(max-width:860px){.reserve{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reserve" aria-labelledby="reserve-title">
+  <div class="wrap">
+    <p class="eyebrow">Tastings, beans and wholesale</p>
+    <h2 class="big title" id="reserve-title">Save your seat at the table.</h2>
+    <p class="lede">Tell us what you would like. You will get a confirmation by email right away, and a personal reply within one business day.</p>
+    <div class="reserve">
+      <div>
+        <form id="lead" novalidate>
+          <div class="two">
+            <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="two">
+            <div class="field"><label for="f-interest">I would like to</label>
+              <select id="f-interest" name="interest" required>
+                <option value="Tasting at the farm café">Book a tasting at the farm café</option>
+                <option value="Order a bag of beans">Order a bag of beans</option>
+                <option value="Wholesale for my café or office">Buy wholesale for my café or office</option>
+              </select></div>
+            <div class="field"><label for="f-date">Preferred date</label><input id="f-date" name="date" type="date"></div>
+          </div>
+          <div class="field"><label for="f-phone">WhatsApp (optional)</label><input id="f-phone" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel"></div>
+          <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message"></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+          <p class="err" id="err" role="alert"></p>
+          <div><button class="btn solid" type="submit" id="send">Send my request</button></div>
+        </form>
+        <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
+          <h3>Thank you<span id="d-name"></span>.</h3>
+          <p id="d-msg">Check your inbox: your confirmation is on its way. We will reply personally within one business day.</p>
+          <p class="sample" id="d-note"></p>
+          <button class="btn" type="button" id="again">Send another request</button>
+        </div>
+      </div>
+      <aside class="side" aria-labelledby="behind-title">
+        <h3 id="behind-title">What happens when you press send</h3>
+        <p class="muted">This form is connected to an automation built in Make.</p>
+        <ol class="steps">
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="5" fill="#1f6f43"/><path d="M4 15h32M4 24h32M15 6v28" stroke="#fff" stroke-opacity=".7" stroke-width="2"/></svg><span><b>Saved to a Google Sheet.</b> Every request becomes a new row the team can sort and follow up.</span></li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="4" fill="#d0452c"/><path d="M6 12l14 11 14-11" stroke="#fff" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg><span><b>Confirmation email in seconds.</b> You know your request arrived, even at 2 a.m.</span></li>
+          <li><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="#c9894f"/><path d="M13 21l5 5 9-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>The owner gets an alert.</b> No request waits in an inbox nobody checks.</span></li>
+        </ol>
+        <div class="sheet" aria-label="Preview of the row this request will create">
+          <div class="bar"><span>Monte Lumbre · Requests</span><span>Google Sheets</span></div>
+          <table>
+            <thead><tr><th style="width:24%">Date</th><th style="width:26%">Name</th><th>Request</th></tr></thead>
+            <tbody>
+              <tr><td>Dec 4</td><td>Ana R.</td><td>Order a bag of beans</td></tr>
+              <tr id="liveRow"><td id="r-date" class="ghost">Today</td><td id="r-name" class="ghost">Your name</td><td id="r-int" class="ghost">Tasting at the farm café</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sample">Sample row above. Your row updates as you type.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{padding:36px max(5vw,16px) 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer .credits{flex-basis:100%;font-size:13px;opacity:.85}
+</style>
+<footer>
+  <div class="wrap">
+    <span><b style="color:var(--ink)">Monte Lumbre Coffee</b> is a concept project, not a real business. Names, prices and places are illustrative.</span>
+    <span>Design, build and automation: José Luis G.</span>
+    <span class="credits">Photos and video from Pexels: Amar Preciado (volcano), Thiago Zanutim Lucas (coffee rows), aleinad _0222 and Michael Burrows (harvest), Life of Pix (cup), Daniel &amp; Hannah Snipes (bags), Diego Girón (Izalco).</span>
+  </div>
+</footer>
+
+<script>
+{
+const WEBHOOK = 'https://hook.us2.make.com/a3n3rmp8lof7yl1f76r2zxe681mqg8h7';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s);
+
+/* ---------- scroll film ---------- */
+const ease = t => t * t * (3 - 2 * t);
+function at(keys, p){
+  if (p <= keys[0][0]) return keys[0][1];
+  for (let i = 1; i < keys.length; i++){
+    if (p <= keys[i][0]){
+      const [p0, v0] = keys[i - 1], [p1, v1] = keys[i];
+      return v0 + (v1 - v0) * ease((p - p0) / (p1 - p0));
+    }
+  }
+  return keys[keys.length - 1][1];
+}
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const HERO_END = .30;
+const scenes = [
+  {el: $('#sc-hero'), reveal: null, flip: true, scale: [[0,1],[.32,1.14]],          y: [[0,0],[.32,-2]],  dim: [[.24,0],[.34,.55]]},
+  {el: $('#sc-farm'), reveal: [.24,.34],  scale: [[.24,1.28],[.34,1.08],[.62,1]],    y: [[.24,6],[.62,0]], dim: [[.5,0],[.6,.55]]},
+  {el: $('#sc-harvest'), reveal: [.50,.60], scale: [[.5,1.24],[.6,1.1],[.86,1]],     y: [[.5,5],[.86,-2]], dim: [[.74,0],[.84,.55]]},
+  {el: $('#sc-cup'), reveal: [.74,.84],   scale: [[.74,1.16],[.84,1.02],[1,1]],      y: [[.74,5],[1,0]],   dim: null}
+].map(s => ({...s, m: s.el.querySelector('.m'), d: s.el.querySelector('.dim')}));
+const leaves = [
+  {el: $('#lv-l'), o: [[.64,1],[.74,0]], x: [[0,0],[.3,-5],[.56,-12],[.74,-46]], y: [[0,0],[.3,-6],[.56,-12],[.74,-20]], s: [[0,1],[.74,1.3]]},
+  {el: $('#lv-r'), o: [[.64,1],[.74,0]], x: [[0,0],[.3,5],[.56,12],[.74,46]],    y: [[0,0],[.3,-6],[.56,-12],[.74,-20]], s: [[0,1],[.74,1.3]]}
+];
+const nav = document.querySelector('.nav');
+function frame(){
+  const P = innerWidth / innerHeight < .9;
+  scenes[0].scale = P ? [[0,1.22],[.32,1.38]] : [[0,1],[.32,1.14]];
+  const H = 900 * innerHeight / innerWidth;
+  $('#lv-l').setAttribute('viewBox', P ? `-100 ${(900 - H).toFixed(0)} 900 ${H.toFixed(0)}` : '0 0 1600 900');
+  $('#lv-r').setAttribute('viewBox', P ? `800 ${(900 - H).toFixed(0)} 900 ${H.toFixed(0)}` : '0 0 1600 900');
+  last = -1;
+}
+addEventListener('resize', frame);
+function beatFor(p){
+  if (p < .15) return 'hero';
+  if (p > .34 && p < .49) return 'farm';
+  if (p > .6 && p < .73) return 'harvest';
+  if (p > .86) return 'cup';
+  return '';
+}
+const story = $('#story'), hint = $('#hint'), beats = [...document.querySelectorAll('.beat')];
+let target = 0, shown = 0, last = -1, lastT = performance.now(), visible = true;
+frame();
+function measure(){
+  const r = story.getBoundingClientRect();
+  const span = r.height - innerHeight;
+  target = span > 0 ? clamp01(-r.top / span) : 0;
+  visible = r.bottom > 0;
+  nav.classList.toggle('past', r.bottom < 80);
+}
+function render(p){
+  for (const s of scenes){
+    if (s.reveal){
+      const k = clamp01((p - s.reveal[0]) / (s.reveal[1] - s.reveal[0]));
+      s.el.style.clipPath = k >= 1 ? 'none' : `inset(${((1 - ease(k)) * 100).toFixed(2)}% 0 0 0)`;
+    }
+    const k = at(s.scale, p).toFixed(4);
+    s.m.style.transform = `translate3d(0,${at(s.y, p).toFixed(2)}%,0) scale(${s.flip ? '-' : ''}${k},${k})`;
+    if (s.dim) s.d.style.opacity = at(s.dim, p).toFixed(3);
+  }
+  for (const L of leaves){
+    L.el.style.transform = `translate3d(${at(L.x, p).toFixed(2)}%,${at(L.y, p).toFixed(2)}%,0) scale(${at(L.s, p).toFixed(4)})`;
+    const o = at(L.o, p); L.el.style.opacity = o.toFixed(3); L.el.style.visibility = o < .01 ? 'hidden' : '';
+  }
+  hint.style.opacity = p < .03 ? .85 : 0;
+}
+function setBeat(name){
+  for (const b of beats){
+    const on = b.dataset.beat === name;
+    b.classList.toggle('on', on);
+    if (b.dataset.beat === 'hero') b.classList.toggle('off-hero', !on);
+  }
+}
+
+/* ---------- hero video: plays a short intro, then follows the scroll ---------- */
+const vHero = $('#v-hero'), load = $('#load');
+let heroReady = false, intro = false, base = 0;
+const INTRO_END = 3;
+function startHero(src){
+  vHero.src = src;
+  vHero.addEventListener('loadeddata', () => {
+    heroReady = true;
+    load.style.transform = 'scaleX(1)'; setTimeout(() => load.style.opacity = 0, 300);
+    if (!reduce && target < .01){ intro = true; vHero.playbackRate = .6; vHero.play().catch(() => { intro = false; }); }
+    loadLoops();
+  }, {once: true});
+}
+(async () => {
+  try {
+    const res = await fetch('media/hero-volcano.mp4');
+    if (!res.ok || !res.body) throw 0;
+    const total = +res.headers.get('Content-Length') || 4386678;
+    const reader = res.body.getReader(); const parts = []; let got = 0;
+    for (;;){
+      const {done, value} = await reader.read(); if (done) break;
+      parts.push(value); got += value.length;
+      load.style.transform = `scaleX(${Math.min(.96, got / total).toFixed(3)})`;
+    }
+    startHero(URL.createObjectURL(new Blob(parts, {type: 'video/mp4'})));
+  } catch (_) { startHero('media/hero-volcano.mp4'); }
+})();
+function driveHero(){
+  if (!heroReady) return;
+  if (intro){
+    if (vHero.currentTime >= INTRO_END || target > .004){ vHero.pause(); intro = false; base = vHero.currentTime; }
+    else return;
+  }
+  if (!visible) return;
+  const dur = (vHero.duration || 8) - .06;
+  const want = base + (dur - base) * clamp01(shown / HERO_END);
+  if (!vHero.seeking && Math.abs(vHero.currentTime - want) > .02) vHero.currentTime = want;
+}
+
+/* ---------- looping clips: load after the hero, play only while on screen ---------- */
+const loops = [
+  {v: $('#v-farm'), on: [.22, .62]},
+  {v: $('#v-cup'), on: [.72, 1.01]}
+];
+let loopsLoaded = false;
+function loadLoops(){
+  if (loopsLoaded) return; loopsLoaded = true;
+  for (const L of loops){ L.v.src = L.v.dataset.src; L.v.preload = 'auto'; }
+}
+function driveLoops(){
+  for (const L of loops){
+    const want = !reduce && visible && shown >= L.on[0] && shown <= L.on[1];
+    if (want && L.v.paused && L.v.src) L.v.play().catch(() => {});
+    else if (!want && !L.v.paused) L.v.pause();
+  }
+  if (!loopsLoaded && target > .12) loadLoops();
+}
+
+function tick(now){
+  const dt = Math.min(64, now - lastT); lastT = now;
+  measure();
+  const f = reduce ? 1 : 1 - Math.exp(-dt / 140);
+  shown += (target - shown) * f;
+  if (Math.abs(target - shown) < .0005) shown = target;
+  if (Math.abs(shown - last) > .00005){ render(shown); last = shown; }
+  setBeat(beatFor(target));
+  driveHero(); driveLoops();
+  requestAnimationFrame(tick);
+}
+render(0);
+requestAnimationFrame(() => document.documentElement.classList.add('loaded'));
+requestAnimationFrame(tick);
+
+/* ---------- visit photo settles in ---------- */
+const fig = $('#visitFig');
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ fig.classList.add('in'); io.disconnect(); } }), {threshold: .3});
+io.observe(fig);
+
+/* ---------- coffee cards ---------- */
+const coffees = [
+  {name:'Bourbon Lavado', img:'media/bag-bourbon.webp', alt:'Hand holding a kraft bag of Monte Lumbre Bourbon Lavado', variety:'Red Bourbon', process:'Washed', alt2:'1,350 m', notes:['Milk chocolate','Orange','Brown sugar'], roast:45, price:16},
+  {name:'Pacamara Miel', img:'media/bag-pacamara.webp', alt:'Kraft bag of Monte Lumbre Pacamara Miel beside coffee beans and fruit', variety:'Pacamara', process:'Honey', alt2:'1,450 m', notes:['Red cherry','Panela','Cacao nib'], roast:55, price:21},
+  {name:'Lumbre Blend', img:'media/bag-blend.webp', alt:'Kraft bag of Monte Lumbre Lumbre Blend on a wooden bench next to a cup', variety:'Bourbon + Pacas', process:'Natural', alt2:'1,250 m', notes:['Dark chocolate','Toasted nut','Molasses'], roast:75, price:14}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#cards').innerHTML = coffees.map(c => `
+  <article class="card">
+    <div class="ph"><img src="${esc(c.img)}" alt="${esc(c.alt)}" loading="lazy" decoding="async" width="800" height="1000"></div>
+    <div class="body">
+      <h3>${esc(c.name)}</h3>
+      <dl class="facts"><dt>Variety</dt><dd>${esc(c.variety)}</dd><dt>Process</dt><dd>${esc(c.process)}</dd><dt>Altitude</dt><dd>${esc(c.alt2)}</dd></dl>
+      <ul class="notes">${c.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>
+      <div class="roast"><span>Roast: ${c.roast < 50 ? 'light' : c.roast < 70 ? 'medium' : 'medium-dark'}</span><div class="bar"><i style="width:${c.roast}%"></i></div></div>
+      <div class="buy"><span class="price">$${c.price}<small>340 g bag</small></span><a class="btn" href="#reserve" data-bean="${esc(c.name)}">Reserve a bag</a></div>
+    </div>
+  </article>`).join('');
+
+/* ---------- form ---------- */
+const form = $('#lead'), err = $('#err');
+const fName = $('#f-name'), fEmail = $('#f-email'), fInt = $('#f-interest');
+const fMsg = $('#f-msg'), done = $('#done');
+const today = () => new Date().toLocaleDateString('en-US', {month:'short', day:'numeric'});
+const rDate = $('#r-date'), rName = $('#r-name'), rInt = $('#r-int');
+const started = Date.now();
+function preview(){
+  rDate.textContent = today(); rDate.classList.remove('ghost');
+  rName.textContent = fName.value.trim() || 'Your name'; rName.classList.toggle('ghost', !fName.value.trim());
+  rInt.textContent = fInt.value; rInt.classList.remove('ghost');
+}
+form.addEventListener('input', preview);
+$('#cards').addEventListener('click', e => {
+  const a = e.target.closest('[data-bean]'); if (!a) return;
+  fInt.value = 'Order a bag of beans';
+  if (!fMsg.value) fMsg.value = `I would like a bag of ${a.dataset.bean}.`;
+  preview();
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  err.textContent = '';
+  const name = fName.value.trim(), email = fEmail.value.trim();
+  if (!name){ err.textContent = 'Please add your name.'; fName.focus(); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = 'Please check your email address.'; fEmail.focus(); return; }
+  if ($('#f-web').value || Date.now() - started < 2500){ err.textContent = 'Please try again in a moment.'; return; }
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Sending…';
+  const data = new URLSearchParams({
+    name, email, interest: fInt.value,
+    date: $('#f-date').value,
+    whatsapp: $('#f-phone').value.trim(),
+    message: fMsg.value.trim(),
+    source: 'monte-lumbre-landing',
+    submitted_at: new Date().toISOString()
+  });
+  let sent = false;
+  try {
+    const ctrl = new AbortController(); const t = setTimeout(() => ctrl.abort(), 8000);
+    await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body:data, signal:ctrl.signal});
+    clearTimeout(t); sent = true;
+  } catch (_) { sent = false; }
+  btn.disabled = false; btn.textContent = 'Send my request';
+  $('#d-name').textContent = ', ' + name.split(' ')[0];
+  $('#d-note').textContent = sent ? '' : 'Preview copy: this page cannot send data from here. On the live site this request is saved to Google Sheets and the confirmation email goes out automatically.';
+  preview(); $('#liveRow').classList.add('new');
+  form.style.display = 'none'; done.classList.add('show'); done.focus();
+});
+$('#again').addEventListener('click', () => {
+  form.reset(); preview(); rName.textContent = 'Your name'; rName.classList.add('ghost');
+  $('#liveRow').classList.remove('new');
+  done.classList.remove('show'); form.style.display = '';
+});
+}
+</script>
+<a href="../../index.html#work" id="jlg-back" style="position:fixed;left:16px;bottom:16px;z-index:2147483000;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:10px;background:rgba(10,14,28,.86);color:#eef1f8;font:500 13px/1 system-ui,-apple-system,'Segoe UI',sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back to José Luis Gómez's portfolio</a>
+</body>
+</html>
