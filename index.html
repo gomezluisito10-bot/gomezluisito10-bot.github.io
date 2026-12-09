@@ -140,7 +140,7 @@ p,li,dd{text-wrap:pretty}
       <div class="cta rise d3"><a class="btn pri" href="#work" data-t="seeWork">See my work</a><a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="hireFiverr">Hire me on Fiverr</a></div>
     </div>
     <div class="strip rise d3" id="strip"><ul>
-      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12"/></svg><span data-t="b1">Hand-coded, no templates</span></li>
+      <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12"/></svg><span data-t="b1">Custom code, no templates</span></li>
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="2"/><path d="M2 6h12M6 6v8"/></svg><span data-t="b2">Forms that land in Google Sheets</span></li>
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h12v8H2zM2 4.5 8 9l6-4.5"/></svg><span data-t="b3">Instant replies to every lead</span></li>
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M11.5 4.2c-.6-1-1.9-1.7-3.5-1.7-2 0-3.3 1-3.3 2.4 0 3.3 6.8 1.7 6.8 5.1 0 1.5-1.4 2.5-3.5 2.5-1.7 0-3-.7-3.6-1.8"/></svg><span data-t="b4">Fixed packages from $120</span></li>
@@ -311,11 +311,10 @@ p,li,dd{text-wrap:pretty}
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
-.portrait{position:sticky;top:100px;aspect-ratio:4/5;border-radius:24px;background:var(--blue);overflow:hidden;display:grid;place-items:end start;padding:28px;color:#fff}
-.portrait .mono{position:absolute;right:-.06em;top:-.12em;font-size:clamp(160px,20vw,300px);font-weight:600;letter-spacing:-.06em;line-height:1;color:rgba(255,255,255,.12)}
-.portrait .who{position:relative;font-size:15px;line-height:1.45}
-.portrait .who b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em}
-.portrait .ring{position:absolute;left:28px;top:28px;width:64px;height:64px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-weight:600;font-size:20px}
+.portrait{position:sticky;top:100px;aspect-ratio:4/5;border-radius:24px;background:#0a0e1c;overflow:hidden;color:#fff;margin:0}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.portrait .who{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 24px 22px;font-size:15px;line-height:1.45;color:#dfe3ee;background:linear-gradient(180deg,rgba(10,14,28,0),rgba(10,14,28,.88) 55%)}
+.portrait .who b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#fff}
 .bio p{font-size:clamp(18px,1.6vw,22px);line-height:1.55;margin:0 0 18px;color:var(--ink)}
 .bio .hl span{color:rgba(13,18,34,.22);transition:color .3s}
 .bio .hl span.on{color:var(--ink)}
@@ -328,20 +327,19 @@ p,li,dd{text-wrap:pretty}
 .edu em.done{background:rgba(31,71,224,.1);color:var(--blue)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;list-style:none;padding:0}
 .tools li{border:1px solid var(--line);background:var(--sf);border-radius:10px;padding:7px 12px;font-size:14px}
-@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.portrait{position:relative;top:auto;max-width:420px;aspect-ratio:5/4}}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}.portrait{position:relative;top:auto;max-width:420px;aspect-ratio:1/1}.portrait img{object-position:50% 18%}}
 </style>
 <section class="band" id="about" aria-labelledby="ab-title">
   <div class="wrap about">
-    <div class="portrait" aria-label="José Luis Gómez Ruano">
-      <span class="mono" aria-hidden="true">JL</span>
-      <span class="ring" aria-hidden="true">JL</span>
+    <figure class="portrait">
+      <img src="media/jose-portrait.webp" alt="José Luis Gómez Ruano" width="800" height="1000" loading="lazy">
       <p class="who"><b>José Luis Gómez Ruano</b><span data-t="whoLine">Web design, automation and applied AI · San Salvador, El Salvador</span></p>
-    </div>
+    </figure>
     <div class="bio">
       <h2 id="ab-title" style="margin-bottom:24px" data-t="abTitle">Marketing, design and AI, in one person.</h2>
       <p class="hl" id="hl" data-t="bio1">I'm José Luis Gómez Ruano, a 20-year-old web designer and automation builder from San Salvador. I build websites that make people act, and the systems that answer them the second they do.</p>
       <p class="small" data-t="bio2">I'm studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence. Marketing tells me what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.</p>
-      <p class="small" data-t="bio3">I write every page by hand, with no templates or page builders, and test it on desktop and phone before it ships.</p>
+      <p class="small" data-t="bio3">Every page is custom-coded, with no templates or page builders, and tested on desktop and phone before it ships.</p>
       <ul class="edu" id="edu"></ul>
       <ul class="tools" aria-label="Tools"><li>Make</li><li>Google Sheets</li><li>Gmail &amp; Calendar</li><li>WhatsApp Business</li><li>OpenAI &amp; Claude</li><li>HTML · CSS · JavaScript</li><li>Figma</li><li>Canva</li></ul>
     </div>
@@ -446,7 +444,7 @@ const T = {
   heroLine:{en:'I design websites that win clients and build the automations that answer them, so no lead ever waits.',es:'Diseño páginas web que consiguen clientes y construyo las automatizaciones que les responden, para que ningún contacto se quede esperando.'},
   heroRole:{en:'Web design · Make automations · Applied AI · San Salvador, working worldwide',es:'Diseño web · Automatizaciones con Make · IA aplicada · San Salvador, trabajo para todo el mundo'},
   seeWork:{en:'See my work',es:'Ver mis trabajos'}, hireFiverr:{en:'Hire me on Fiverr',es:'Contrátame en Fiverr'},
-  b1:{en:'Hand-coded, no templates',es:'Código a mano, sin plantillas'}, b2:{en:'Forms that land in Google Sheets',es:'Formularios que llegan a Google Sheets'}, b3:{en:'Instant replies to every lead',es:'Respuesta inmediata a cada contacto'}, b4:{en:'Fixed packages from $120',es:'Paquetes fijos desde $120'},
+  b1:{en:'Custom code, no templates',es:'Código a medida, sin plantillas'}, b2:{en:'Forms that land in Google Sheets',es:'Formularios que llegan a Google Sheets'}, b3:{en:'Instant replies to every lead',es:'Respuesta inmediata a cada contacto'}, b4:{en:'Fixed packages from $120',es:'Paquetes fijos desde $120'},
   wTitle:{en:'Selected work',es:'Trabajos seleccionados'},
   wLede:{en:'Concept businesses I imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.',es:'Negocios de concepto que imaginé, diseñé y construí de principio a fin, y un agente de ventas real por WhatsApp. Abra cualquier demo y pruébela: las reservas, los calendarios, las cotizaciones y los paneles son interactivos.'},
   aTitle:{en:'The part your visitors never see.',es:'La parte que sus visitantes no ven.'},
@@ -463,7 +461,7 @@ const T = {
   whoLine:{en:'Web design, automation and applied AI · San Salvador, El Salvador',es:'Diseño web, automatización e IA aplicada · San Salvador, El Salvador'},
   bio1:{en:"I'm José Luis Gómez Ruano, a 20-year-old web designer and automation builder from San Salvador. I build websites that make people act, and the systems that answer them the second they do.",es:'Soy José Luis Gómez Ruano, diseñador web y constructor de automatizaciones de 20 años, de San Salvador. Hago páginas que hacen que la gente actúe, y los sistemas que le responden en el segundo en que lo hace.'},
   bio2:{en:"I'm studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence. Marketing tells me what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.",es:'Estudio la Licenciatura en Marketing Digital en la Universidad Evangélica de El Salvador mientras me formo a fondo en inteligencia artificial. El marketing me dice qué hace actuar a un visitante, el diseño hace que quiera hacerlo, y la automatización se asegura de que nadie espere: los formularios llegan a Google Sheets, el cliente recibe respuesta en segundos y el dueño recibe el aviso en su teléfono.'},
-  bio3:{en:'I write every page by hand, with no templates or page builders, and test it on desktop and phone before it ships.',es:'Escribo cada página a mano, sin plantillas ni constructores, y la pruebo en computadora y celular antes de entregarla.'},
+  bio3:{en:'Every page is custom-coded, with no templates or page builders, and tested on desktop and phone before it ships.',es:'Cada página es de código a medida, sin plantillas ni constructores, y se prueba en computadora y celular antes de entregarla.'},
   cTitle:{en:'Your business deserves a site that works this hard.',es:'Su negocio merece un sitio que trabaje así de duro.'},
   cLede:{en:"Tell me what you sell and what visitors should do. I'll answer with a plan, a price and a delivery date.",es:'Cuénteme qué vende y qué deben hacer sus visitantes. Le respondo con un plan, un precio y una fecha de entrega.'},
   waBtn:{en:'Message me on WhatsApp',es:'Escríbame por WhatsApp'}, fiverrBtn:{en:'See my Fiverr profile',es:'Ver mi perfil de Fiverr'},
