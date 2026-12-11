@@ -1,6 +1,6 @@
-# José Luis Gómez · Web design & Make automation
+# Goru Studio · Web design, automation and AI
 
-Portfolio site of José Luis Gómez Ruano, web designer and automation builder from San Salvador, El Salvador.
+Website of Goru Studio, a web design, automation and AI studio from San Salvador, El Salvador. CEO: José Luis Gómez Ruano.
 
 - `index.html`: the portfolio (English with a Spanish toggle; opens in Spanish for Spanish-language browsers)
 - `work/`: the live concept demos (Monte Lumbre, Tizón, Esmalte Dental Studio, Casa Neblina) and the six Veta concept sites
