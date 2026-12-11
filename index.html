@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Goru Studio · Web design, automation and AI</title>
 <meta name="description" content="Goru Studio builds websites that win clients and Make automations that answer them. Web design, automation and applied AI from San Salvador, El Salvador.">
+<link rel="icon" href="media/goru-icon.svg" type="image/svg+xml">
+<link rel="icon" href="media/goru-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="media/goru-icon-180.png">
 <link rel="preload" as="image" href="media/rec-monte-lumbre.webp">
 <style>
 /* Poppins by Indian Type Foundry, SIL Open Font License 1.1 (subset, embedded) */
@@ -48,7 +51,7 @@ p,li,dd{text-wrap:pretty}
 .nav.dark{color:var(--ntext)}
 .nav.dark.solid{background:rgba(10,10,11,.8);box-shadow:0 1px 0 var(--nline)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em}
-.mark i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(31,71,224,.18)}
+.mark .logo{height:22px;width:auto;display:block}.mark .dot{fill:var(--blue)}.nav.dark .mark .dot{fill:var(--sig)}
 .links{display:flex;align-items:center;gap:clamp(10px,2vw,26px);font-size:14px;font-weight:500}
 .links a{text-decoration:none;opacity:.86}
 .links a:hover{opacity:1}
@@ -62,7 +65,7 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:520px){.nav .btn{display:none}}
 </style>
 <header class="nav" id="nav">
-  <a class="mark" href="#top"><i aria-hidden="true"></i>Goru Studio</a>
+  <a class="mark" href="#top" aria-label="Goru Studio, inicio"><svg class="logo" viewBox="20 -45 5896 776" aria-hidden="true" focusable="false"><path d="M567.3 131.5 A285.5 285.5 0 1 0 677.0 356.5 H480.0" fill="none" stroke="currentColor" stroke-width="142" stroke-linecap="round" stroke-linejoin="round"/><circle cx="374.4" cy="356.5" r="93.7" class="dot"/><path d="M782 430Q782 345 819.5 280.0Q857 215 922.0 179.5Q987 144 1067 144Q1147 144 1212.0 179.5Q1277 215 1314.5 280.0Q1352 345 1352 430Q1352 515 1313.5 580.0Q1275 645 1209.5 680.5Q1144 716 1063 716Q983 716 919.0 680.5Q855 645 818.5 580.0Q782 515 782 430ZM1208 430Q1208 351 1166.5 308.5Q1125 266 1065 266Q1005 266 964.5 308.5Q924 351 924 430Q924 509 963.5 551.5Q1003 594 1063 594Q1101 594 1134.5 575.5Q1168 557 1188.0 520.0Q1208 483 1208 430Z" fill="currentColor"/><path d="M1735 145V292H1698Q1632 292 1598.5 323.0Q1565 354 1565 431V707H1425V153H1565V239Q1592 195 1635.5 170.0Q1679 145 1735 145Z" fill="currentColor"/><path d="M2322 153V707H2181V637Q2154 673 2110.5 693.5Q2067 714 2016 714Q1951 714 1901.0 686.5Q1851 659 1822.5 605.5Q1794 552 1794 478V153H1934V458Q1934 524 1967.0 559.5Q2000 595 2057 595Q2115 595 2148.0 559.5Q2181 524 2181 458V153Z" fill="currentColor"/><path d="M2620 506H2770Q2773 549 2800.5 574.0Q2828 599 2876 599Q2925 599 2953.0 575.5Q2981 552 2981 514Q2981 483 2962.0 463.0Q2943 443 2914.5 431.5Q2886 420 2836 406Q2768 386 2725.5 366.5Q2683 347 2652.5 307.5Q2622 268 2622 202Q2622 140 2653.0 94.0Q2684 48 2740.0 23.5Q2796 -1 2868 -1Q2976 -1 3043.5 51.5Q3111 104 3118 198H2964Q2962 162 2933.5 138.5Q2905 115 2858 115Q2817 115 2792.5 136.0Q2768 157 2768 197Q2768 225 2786.5 243.5Q2805 262 2832.5 273.5Q2860 285 2910 300Q2978 320 3021.0 340.0Q3064 360 3095.0 400.0Q3126 440 3126 505Q3126 561 3097.0 609.0Q3068 657 3012.0 685.5Q2956 714 2879 714Q2806 714 2747.5 689.0Q2689 664 2655.0 617.0Q2621 570 2620 506Z" fill="currentColor"/><path d="M3380 268V536Q3380 564 3393.5 576.5Q3407 589 3439 589H3504V707H3416Q3239 707 3239 535V268H3173V153H3239V16H3380V153H3504V268Z" fill="currentColor"/><path d="M4098 153V707H3957V637Q3930 673 3886.5 693.5Q3843 714 3792 714Q3727 714 3677.0 686.5Q3627 659 3598.5 605.5Q3570 552 3570 478V153H3710V458Q3710 524 3743.0 559.5Q3776 595 3833 595Q3891 595 3924.0 559.5Q3957 524 3957 458V153Z" fill="currentColor"/><path d="M4424 144Q4478 144 4527.0 167.5Q4576 191 4605 230V-33H4747V707H4605V625Q4579 666 4532.0 691.0Q4485 716 4423 716Q4353 716 4295.0 680.0Q4237 644 4203.5 578.5Q4170 513 4170 428Q4170 344 4203.5 279.0Q4237 214 4295.0 179.0Q4353 144 4424 144ZM4459 267Q4420 267 4387.0 286.0Q4354 305 4333.5 341.5Q4313 378 4313 428Q4313 478 4333.5 515.5Q4354 553 4387.5 573.0Q4421 593 4459 593Q4498 593 4532.0 573.5Q4566 554 4586.0 517.5Q4606 481 4606 430Q4606 379 4586.0 342.5Q4566 306 4532.0 286.5Q4498 267 4459 267Z" fill="currentColor"/><path d="M4839 5Q4839 -30 4863.5 -53.5Q4888 -77 4925 -77Q4962 -77 4986.5 -53.5Q5011 -30 5011 5Q5011 40 4986.5 63.5Q4962 87 4925 87Q4888 87 4863.5 63.5Q4839 40 4839 5ZM4994 153V707H4854V153Z" fill="currentColor"/><path d="M5067 430Q5067 345 5104.5 280.0Q5142 215 5207.0 179.5Q5272 144 5352 144Q5432 144 5497.0 179.5Q5562 215 5599.5 280.0Q5637 345 5637 430Q5637 515 5598.5 580.0Q5560 645 5494.5 680.5Q5429 716 5348 716Q5268 716 5204.0 680.5Q5140 645 5103.5 580.0Q5067 515 5067 430ZM5493 430Q5493 351 5451.5 308.5Q5410 266 5350 266Q5290 266 5249.5 308.5Q5209 351 5209 430Q5209 509 5248.5 551.5Q5288 594 5348 594Q5386 594 5419.5 575.5Q5453 557 5473.0 520.0Q5493 483 5493 430Z" fill="currentColor"/><path d="M5685 632Q5685 597 5709.5 573.5Q5734 550 5772 550Q5809 550 5833.0 573.5Q5857 597 5857 632Q5857 667 5833.0 690.5Q5809 714 5772 714Q5734 714 5709.5 690.5Q5685 667 5685 632Z" class="dot"/></svg></a>
   <nav class="links" aria-label="Main">
     <a class="hide-m" href="#work" data-t="nWork">Work</a>
     <a class="hide-m" href="#automations" data-t="nAuto">Automations</a>
