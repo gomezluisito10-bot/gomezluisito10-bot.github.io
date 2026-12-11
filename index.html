@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>José Luis Gómez · Web design &amp; automation</title>
-<meta name="description" content="Websites that win clients and Make automations that answer them. Web design, automation and applied AI from San Salvador, El Salvador.">
+<title>Goru Studio · Web design, automation and AI</title>
+<meta name="description" content="Goru Studio builds websites that win clients and Make automations that answer them. Web design, automation and applied AI from San Salvador, El Salvador.">
 <link rel="preload" as="image" href="media/rec-monte-lumbre.webp">
 <style>
 /* Poppins by Indian Type Foundry, SIL Open Font License 1.1 (subset, embedded) */
@@ -14,9 +14,9 @@
 /* VOICE: confident, quick, concrete — a 20-year-old builder who ships websites that sell and automations that answer.
    IDEA: the work is the hero. A giant name with the reel of real projects playing in front of it; scroll and the reel takes the whole screen.
    PICTURE: screen recordings of the four live demos, animated automation maps, a WhatsApp agent conversation.
-   COLOUR and TYPE: paper-blue #f3f5fa ground, ink #0d1222, cobalt #1f47e0 for actions, mango #ffb020 as the moving signal, night #0a0e1c sections; Poppins.
+   COLOUR and TYPE (Goru Studio: white, black, blue): near-white #f5f5f6 ground, black ink #0a0a0b, cobalt #1f47e0 for actions, light blue #6b93ff as the moving signal on black, black #0a0a0b sections; Poppins.
    LAYOUT: name + reel hero → marquee → stacked work cards → automation maps → Fiverr packages → process → about → contact. */
-:root{color-scheme:light;--bg:#f3f5fa;--sf:#ffffff;--ink:#0d1222;--ink2:#47516a;--mut:#636d83;--line:rgba(13,18,34,.1);--blue:#1f47e0;--blue2:#1739b8;--mango:#ffb020;--night:#0a0e1c;--night2:#121831;--nline:rgba(238,241,248,.12);--ntext:#eef1f8;--nmut:#a6aec2;--ease:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--bg:#f5f5f6;--sf:#ffffff;--ink:#0a0a0b;--ink2:#4a4a50;--mut:#65656b;--line:rgba(10,10,11,.1);--blue:#1f47e0;--blue2:#1739b8;--sig:#6b93ff;--night:#0a0a0b;--night2:#161618;--nline:rgba(255,255,255,.12);--ntext:#f2f2f3;--nmut:#a3a3a9;--ease:cubic-bezier(.23,1,.32,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -44,9 +44,9 @@ p,li,dd{text-wrap:pretty}
 
 <style>
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(4vw,16px);transition:background-color .3s,box-shadow .3s}
-.nav.solid{background:rgba(243,245,250,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
+.nav.solid{background:rgba(245,245,246,.88);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .nav.dark{color:var(--ntext)}
-.nav.dark.solid{background:rgba(10,14,28,.8);box-shadow:0 1px 0 var(--nline)}
+.nav.dark.solid{background:rgba(10,10,11,.8);box-shadow:0 1px 0 var(--nline)}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:17px;letter-spacing:-.01em}
 .mark i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(31,71,224,.18)}
 .links{display:flex;align-items:center;gap:clamp(10px,2vw,26px);font-size:14px;font-weight:500}
@@ -62,7 +62,7 @@ p,li,dd{text-wrap:pretty}
 @media(max-width:520px){.nav .btn{display:none}}
 </style>
 <header class="nav" id="nav">
-  <a class="mark" href="#top"><i aria-hidden="true"></i>José Luis Gómez</a>
+  <a class="mark" href="#top"><i aria-hidden="true"></i>Goru Studio</a>
   <nav class="links" aria-label="Main">
     <a class="hide-m" href="#work" data-t="nWork">Work</a>
     <a class="hide-m" href="#automations" data-t="nAuto">Automations</a>
@@ -84,18 +84,18 @@ p,li,dd{text-wrap:pretty}
 .name .ln+.ln span{transition-delay:.14s}
 .name .dot{color:var(--blue)}
 .reel{position:absolute;right:max(5vw,16px);top:max(30vh,200px);width:min(38vw,600px,calc((64vh - 130px) * 1.6));aspect-ratio:16/10;transform-origin:0 0;z-index:3;will-change:transform}
-.reel .win{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0a0e1c;box-shadow:0 40px 80px -30px rgba(13,18,34,.45),0 0 0 1px rgba(13,18,34,.06);opacity:0;transform:translateY(40px) rotate(-2.5deg);transition:opacity .9s .35s,transform 1.3s .35s var(--ease)}
+.reel .win{position:absolute;inset:0;border-radius:16px;overflow:hidden;background:#0a0a0b;box-shadow:0 40px 80px -30px rgba(10,10,11,.45),0 0 0 1px rgba(10,10,11,.06);opacity:0;transform:translateY(40px) rotate(-2.5deg);transition:opacity .9s .35s,transform 1.3s .35s var(--ease)}
 .loaded .reel .win{opacity:1;transform:rotate(-2.5deg)}
 .reel.flat .win{transform:none!important}
-.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#151b30;color:#a6aec2;font-size:12px}
-.bar i{width:10px;height:10px;border-radius:50%;background:#2c3555}
-.bar span{margin-left:10px;background:#0d1222;border-radius:7px;padding:3px 12px;flex:1;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#161618;color:#a3a3a9;font-size:12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:#2e2e33}
+.bar span{margin-left:10px;background:#1c1c1f;border-radius:7px;padding:3px 12px;flex:1;max-width:360px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .screen{position:absolute;inset:34px 0 0;background:#000}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s}
 .screen video.on{opacity:1}
 .cap{position:absolute;left:0;right:0;top:calc(100% + 14px);display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2);opacity:0;transition:opacity .6s 1s}
 .loaded .cap{opacity:1}
-.cap .live{width:8px;height:8px;border-radius:50%;background:var(--mango);flex:none}
+.cap .live{width:8px;height:8px;border-radius:50%;background:var(--sig);flex:none}
 .cap b{color:var(--ink);font-weight:500}
 .cap .dots{margin-left:auto;display:flex;gap:6px}
 .cap .dots button{width:26px;height:26px;border-radius:50%;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -124,9 +124,9 @@ p,li,dd{text-wrap:pretty}
   .strip{gap:8px 18px}
 }
 </style>
-<section id="hero" aria-label="José Luis Gómez">
+<section id="hero" aria-label="Goru Studio">
   <div class="hst" id="top">
-    <h1 class="name" id="name" aria-label="José Luis Gómez"><span class="ln" aria-hidden="true"><span>J</span><span>o</span><span>s</span><span>é</span><span>&nbsp;</span><span>L</span><span>u</span><span>i</span><span>s</span></span><span class="ln" aria-hidden="true"><span>G</span><span>ó</span><span>m</span><span>e</span><span>z</span><span class="dot">.</span></span></h1>
+    <h1 class="name" id="name" aria-label="Goru Studio"><span class="ln" aria-hidden="true"><span>G</span><span>o</span><span>r</span><span>u</span></span><span class="ln" aria-hidden="true"><span>S</span><span>t</span><span>u</span><span>d</span><span>i</span><span>o</span><span class="dot">.</span></span></h1>
     <div class="reel" id="reel">
       <div class="win">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span id="reelUrl">montelumbre.coffee</span></div>
@@ -135,9 +135,9 @@ p,li,dd{text-wrap:pretty}
       <div class="cap" aria-live="polite"><span class="live" aria-hidden="true"></span><span><span data-t="nowPlaying">Now playing:</span> <b id="reelName">Monte Lumbre</b></span><span class="dots" id="reelDots"></span></div>
     </div>
     <div class="hcopy" id="hcopy">
-      <p class="rise d1" data-t="heroLine">I design websites that win clients and build the automations that answer them, so no lead ever waits.</p>
-      <p class="role rise d2" data-t="heroRole">Web design · Make automations · Applied AI · San Salvador, working worldwide</p>
-      <div class="cta rise d3"><a class="btn pri" href="#work" data-t="seeWork">See my work</a><a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="hireFiverr">Hire me on Fiverr</a></div>
+      <p class="rise d1" data-t="heroLine">We design websites that win clients and build the automations that answer them, so no lead ever waits.</p>
+      <p class="role rise d2" data-t="heroRole">Web design · Make automations · Applied AI · Studio in San Salvador, working worldwide</p>
+      <div class="cta rise d3"><a class="btn pri" href="#work" data-t="seeWork">See our work</a><a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="hireFiverr">Hire us on Fiverr</a></div>
     </div>
     <div class="strip rise d3" id="strip"><ul>
       <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 4 1.5 8 5 12M11 4l3.5 4L11 12"/></svg><span data-t="b1">Custom code, no templates</span></li>
@@ -152,7 +152,7 @@ p,li,dd{text-wrap:pretty}
 .marq{overflow:hidden;padding:22px 0;border-block:1px solid var(--nline)}
 .mtrack{display:flex;width:max-content;gap:0;will-change:transform}
 .mtrack span{font-size:clamp(28px,4vw,56px);font-weight:500;letter-spacing:-.02em;white-space:nowrap;padding-right:.9em;display:flex;align-items:center;gap:.9em}
-.mtrack span::after{content:"";width:.28em;height:.28em;border-radius:50%;background:var(--mango);flex:none}
+.mtrack span::after{content:"";width:.28em;height:.28em;border-radius:50%;background:var(--sig);flex:none}
 </style>
 <div class="marq night" aria-hidden="true"><div class="mtrack" id="mtrack"></div></div>
 
@@ -162,17 +162,17 @@ p,li,dd{text-wrap:pretty}
 .whead .lede{margin:0;max-width:32em}
 .stack{display:grid;gap:28px}
 .wcard{position:sticky;top:calc(84px + var(--i) * 14px);transform-origin:50% 0;will-change:transform}
-.wbox{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,3vw,44px);align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.4vw,32px);box-shadow:0 24px 60px -40px rgba(13,18,34,.35);min-height:min(76vh,640px)}
+.wbox{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(20px,3vw,44px);align-items:center;background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,2.4vw,32px);box-shadow:0 24px 60px -40px rgba(10,10,11,.35);min-height:min(76vh,640px)}
 .wcard.real .wbox{background:var(--night);color:var(--ntext);border-color:var(--nline)}
 .wtype{font-size:14px;color:var(--mut);margin:0 0 8px}
 .wcard.real .wtype{color:var(--nmut)}
 .wbox h3{font-size:clamp(30px,3.2vw,46px);margin-bottom:12px}
 .wbox .desc{color:var(--ink2);margin:0 0 16px}
-.wcard.real .desc{color:#c7cddd}
+.wcard.real .desc{color:#c8c8cc}
 .feat{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;font-size:15px}
 .feat li{display:grid;grid-template-columns:18px 1fr;gap:10px}
 .feat li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);margin-top:9px}
-.wcard.real .feat li::before{background:var(--mango)}
+.wcard.real .feat li::before{background:var(--sig)}
 .vlinks{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
 .vlinks a{display:inline-flex;align-items:center;min-height:34px;font-size:13px;border:1px solid var(--line);border-radius:8px;padding:0 10px;text-decoration:none;background:var(--bg);transition:border-color .2s}
 @media (hover:hover) and (pointer:fine){.vlinks a:hover{border-color:var(--ink)}}
@@ -182,14 +182,14 @@ p,li,dd{text-wrap:pretty}
 .wcard.real .flowline b{color:var(--ntext)}
 .wact{display:flex;flex-wrap:wrap;gap:10px}
 .wcard.real .btn{background:transparent;color:var(--ntext);border-color:var(--nline)}
-.wcard.real .btn.pri{background:var(--mango);border-color:var(--mango);color:#1a1200}
-.wmedia{position:relative;border-radius:16px;overflow:hidden;background:#0a0e1c;box-shadow:0 0 0 1px var(--line)}
+.wcard.real .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.wmedia{position:relative;border-radius:16px;overflow:hidden;background:#0a0a0b;box-shadow:0 0 0 1px var(--line)}
 .wmedia .bar{height:30px}
 .wmedia video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.tag{position:absolute;right:12px;bottom:12px;font-size:12px;background:rgba(10,14,28,.72);color:#fff;border-radius:8px;padding:5px 10px;backdrop-filter:blur(4px)}
+.tag{position:absolute;right:12px;bottom:12px;font-size:12px;background:rgba(10,10,11,.72);color:#fff;border-radius:8px;padding:5px 10px;backdrop-filter:blur(4px)}
 .chat{background:#0b141a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--nline);display:flex;flex-direction:column;height:min(62vh,540px)}
 .chat .ch{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1f2c34;color:#e9edef;font-size:14px}
-.chat .av{width:36px;height:36px;border-radius:50%;background:var(--mango);color:#1a1200;display:grid;place-items:center;font-weight:600;font-size:13px}
+.chat .av{width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
 .chat .ch small{display:block;color:#8696a0;font-size:12px}
 .msgs{flex:1;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:#0b141a}
 .msg{max-width:82%;padding:8px 12px 10px;border-radius:10px;font-size:14px;line-height:1.45;color:#e9edef;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
@@ -206,7 +206,7 @@ p,li,dd{text-wrap:pretty}
 </style>
 <section class="band" id="work" aria-labelledby="w-title">
   <div class="wrap">
-    <div class="whead"><h2 id="w-title" data-t="wTitle">Selected work</h2><p class="lede" data-t="wLede">Concept businesses I imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.</p></div>
+    <div class="whead"><h2 id="w-title" data-t="wTitle">Selected work</h2><p class="lede" data-t="wLede">Concept businesses we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.</p></div>
     <div class="stack" id="stack"></div>
   </div>
 </section>
@@ -214,23 +214,23 @@ p,li,dd{text-wrap:pretty}
 <style>
 #automations .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 18px}
 .tabs button{font:500 14px Poppins,sans-serif;color:var(--nmut);background:transparent;border:1.5px solid var(--nline);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px;transition:color .2s,border-color .2s,background-color .2s}
-.tabs button[aria-selected=true]{color:#0a0e1c;background:var(--ntext);border-color:var(--ntext)}
+.tabs button[aria-selected=true]{color:#0a0a0b;background:var(--ntext);border-color:var(--ntext)}
 .canvas{position:relative;background:var(--night2);border:1px solid var(--nline);border-radius:22px;padding:clamp(12px,2vw,24px);overflow:hidden}
 .canvas svg{display:block;width:100%;height:auto}
-.canvas .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(238,241,248,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
+.canvas .grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
 .flowsum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);margin-top:26px;align-items:start}
 .flowsum h3{font-size:clamp(22px,2.2vw,30px);margin-bottom:10px}
 .flowsum p{color:var(--nmut);margin:0}
 .when{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .when li{display:grid;grid-template-columns:132px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--nline);font-size:15px}
-.when li b{font-weight:500;color:var(--mango)}
-.when li span{color:#d4d9e6}
+.when li b{font-weight:500;color:var(--sig)}
+.when li span{color:#d4d4d8}
 @media(max-width:760px){.flowsum{grid-template-columns:minmax(0,1fr)}.when li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 <section class="band night" id="automations" aria-labelledby="a-title">
   <div class="wrap">
     <h2 id="a-title" data-t="aTitle">The part your visitors never see.</h2>
-    <p class="lede" data-t="aLede">Every site I ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.</p>
+    <p class="lede" data-t="aLede">Every site we ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.</p>
     <div class="tabs" role="tablist" aria-label="Automations" id="tabs"></div>
     <div class="canvas" role="tabpanel" id="panel" aria-live="polite"><div class="grid" aria-hidden="true"></div><svg id="flow" role="img" aria-label=""></svg></div>
     <div class="flowsum"><div><h3 id="fTitle"></h3><p id="fDesc"></p></div><ol class="when" id="fWhen"></ol></div>
@@ -244,7 +244,7 @@ p,li,dd{text-wrap:pretty}
 .pcard .for{color:var(--mut);font-size:14px;margin:-8px 0 0;min-height:3.2em}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--bg);border-radius:12px;padding:4px;gap:4px}
 .seg button{font:500 13px Poppins,sans-serif;border:0;background:transparent;border-radius:9px;min-height:38px;cursor:pointer;color:var(--ink2)}
-.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(13,18,34,.12)}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(10,10,11,.12)}
 .price{display:flex;align-items:baseline;gap:10px}
 .price b{font-size:46px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .price span{color:var(--mut);font-size:14px}
@@ -271,7 +271,7 @@ p,li,dd{text-wrap:pretty}
 <section class="band" id="pricing" aria-labelledby="p-title">
   <div class="wrap">
     <h2 id="p-title" data-t="pTitle">Fixed packages. Clear dates.</h2>
-    <p class="lede" data-t="pLede">The same three packages I sell on Fiverr. Pick a level to see what's included and how many days it takes.</p>
+    <p class="lede" data-t="pLede">Three fixed packages for each service. Pick a level to see what's included and how many days it takes.</p>
     <div class="pgrid" id="pgrid"></div>
     <div class="prow">
       <div class="extras"><h3 data-t="exTitle">Add-ons</h3><dl id="extras"></dl></div>
@@ -284,7 +284,7 @@ p,li,dd{text-wrap:pretty}
         <p data-t="customText">Website, automations and an AI agent built together. Custom quote from $1,500, about 20 days.</p>
       </div>
     </div>
-    <p class="fine" data-t="pFine">Prices in USD. Orders and payments go through Fiverr, which adds its own buyer service fee at checkout.</p>
+    <p class="fine" data-t="pFine">Prices in USD. Hire us directly, or through Fiverr if you prefer; Fiverr adds its own buyer service fee at checkout.</p>
   </div>
 </section>
 
@@ -311,19 +311,19 @@ p,li,dd{text-wrap:pretty}
 
 <style>
 .about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:start}
-.portrait{position:sticky;top:100px;aspect-ratio:4/5;border-radius:24px;background:#0a0e1c;overflow:hidden;color:#fff;margin:0}
+.portrait{position:sticky;top:100px;aspect-ratio:4/5;border-radius:24px;background:#0a0a0b;overflow:hidden;color:#fff;margin:0}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.portrait .who{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 24px 22px;font-size:15px;line-height:1.45;color:#dfe3ee;background:linear-gradient(180deg,rgba(10,14,28,0),rgba(10,14,28,.88) 55%)}
+.portrait .who{position:absolute;left:0;right:0;bottom:0;margin:0;padding:72px 24px 22px;font-size:15px;line-height:1.45;color:#e4e4e7;background:linear-gradient(180deg,rgba(10,10,11,0),rgba(10,10,11,.88) 55%)}
 .portrait .who b{display:block;font-size:22px;font-weight:600;letter-spacing:-.01em;color:#fff}
 .bio p{font-size:clamp(18px,1.6vw,22px);line-height:1.55;margin:0 0 18px;color:var(--ink)}
-.bio .hl span{color:rgba(13,18,34,.22);transition:color .3s}
+.bio .hl span{color:rgba(10,10,11,.22);transition:color .3s}
 .bio .hl span.on{color:var(--ink)}
 .bio p.small{font-size:16px;color:var(--ink2)}
 .edu{list-style:none;margin:28px 0 0;padding:0;display:grid}
 .edu li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
 .edu b{font-weight:500}
 .edu small{color:var(--mut);font-size:14px;grid-column:1}
-.edu em{font-style:normal;font-size:12px;font-weight:500;align-self:start;border-radius:8px;padding:4px 9px;background:rgba(255,176,32,.18);color:#7a4c00;white-space:nowrap}
+.edu em{font-style:normal;font-size:12px;font-weight:500;align-self:start;border-radius:8px;padding:4px 9px;background:rgba(31,71,224,.1);color:#1739b8;white-space:nowrap}
 .edu em.done{background:rgba(31,71,224,.1);color:var(--blue)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;list-style:none;padding:0}
 .tools li{border:1px solid var(--line);background:var(--sf);border-radius:10px;padding:7px 12px;font-size:14px}
@@ -333,12 +333,12 @@ p,li,dd{text-wrap:pretty}
   <div class="wrap about">
     <figure class="portrait">
       <img src="media/jose-portrait.webp" alt="José Luis Gómez Ruano" width="800" height="1000" loading="lazy">
-      <p class="who"><b>José Luis Gómez Ruano</b><span data-t="whoLine">Web design, automation and applied AI · San Salvador, El Salvador</span></p>
+      <p class="who"><b>José Luis Gómez Ruano</b><span data-t="whoLine">CEO and founder · Goru Studio, San Salvador</span></p>
     </figure>
     <div class="bio">
-      <h2 id="ab-title" style="margin-bottom:24px" data-t="abTitle">Marketing, design and AI, in one person.</h2>
-      <p class="hl" id="hl" data-t="bio1">I'm José Luis Gómez Ruano, a 20-year-old web designer and automation builder from San Salvador. I build websites that make people act, and the systems that answer them the second they do.</p>
-      <p class="small" data-t="bio2">I'm studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence. Marketing tells me what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.</p>
+      <h2 id="ab-title" style="margin-bottom:24px" data-t="abTitle">Marketing, design and AI, under one roof.</h2>
+      <p class="hl" id="hl" data-t="bio1">Goru Studio is a web design, automation and AI studio from San Salvador, founded and led by José Luis Gómez Ruano. We build websites that make people act, and the systems that answer them the second they do.</p>
+      <p class="small" data-t="bio2">José is studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence, and that mix shapes how we work. Marketing tells us what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.</p>
       <p class="small" data-t="bio3">Every page is custom-coded, with no templates or page builders, and tested on desktop and phone before it ships.</p>
       <ul class="edu" id="edu"></ul>
       <ul class="tools" aria-label="Tools"><li>Make</li><li>Google Sheets</li><li>Gmail &amp; Calendar</li><li>WhatsApp Business</li><li>OpenAI &amp; Claude</li><li>HTML · CSS · JavaScript</li><li>Figma</li><li>Canva</li></ul>
@@ -375,10 +375,10 @@ textarea{min-height:100px;resize:vertical}
   <div class="wrap cgrid">
     <div>
       <h2 id="c-title" data-t="cTitle">Your business deserves a site that works this hard.</h2>
-      <p class="lede" data-t="cLede">Tell me what you sell and what visitors should do. I'll answer with a plan, a price and a delivery date.</p>
+      <p class="lede" data-t="cLede">Tell us what you sell and what visitors should do. We'll answer with a plan, a price and a delivery date.</p>
       <div class="cbtns">
-        <a class="btn wa" id="waBtn" href="https://wa.me/50379178414" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span data-t="waBtn">Message me on WhatsApp</span></a>
-        <a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="fiverrBtn">See my Fiverr profile</a>
+        <a class="btn wa" id="waBtn" href="https://wa.me/50379178414" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg><span data-t="waBtn">Message us on WhatsApp</span></a>
+        <a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="fiverrBtn">See us on Fiverr</a>
       </div>
       <p class="cnum">WhatsApp +503 7917-8414 · fiverr.com/jose_ruano27</p>
     </div>
@@ -396,11 +396,11 @@ textarea{min-height:100px;resize:vertical}
         <div class="hp" aria-hidden="true"><label for="c-web">Website</label><input id="c-web" tabindex="-1" autocomplete="off"></div>
         <p class="err" id="cerr" role="alert"></p>
         <div><button class="btn pri" type="submit" id="csend" data-t="fSend">Send</button></div>
-        <p class="note" data-t="fNote">This form sends your message straight to my Make automation.</p>
+        <p class="note" data-t="fNote">This form sends your message straight to our Make automation.</p>
       </form>
       <div class="cform ok" id="cok" role="status" aria-live="polite" tabindex="-1">
         <h3 id="okTitle">Thanks.</h3>
-        <p data-t="okText">I got your message. I'll reply with a plan, a price and a delivery date.</p>
+        <p data-t="okText">We got your message. We'll reply with a plan, a price and a delivery date.</p>
         <p class="note" id="okNote"></p>
       </div>
     </div>
@@ -414,7 +414,7 @@ footer .cr{flex-basis:100%;font-size:13px}
 </style>
 <footer>
   <div class="wrap">
-    <span>© 2026 José Luis Gómez Ruano · San Salvador, El Salvador</span>
+    <span>© 2026 Goru Studio · San Salvador, El Salvador · CEO: José Luis Gómez Ruano</span>
     <span data-t="fDemos">The demo businesses and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.</span>
     <span class="cr" data-t="fCredits">Footage and photos in the demos come from Pexels and are credited inside each demo.</span>
   </div>
@@ -439,35 +439,35 @@ const L = o => (o && typeof o === 'object' && 'en' in o) ? o[lang] : o;
 /* ---------- copy ---------- */
 const T = {
   skip:{en:'Skip to the work',es:'Ir a los trabajos'},
-  nWork:{en:'Work',es:'Trabajos'}, nAuto:{en:'Automations',es:'Automatizaciones'}, nPrice:{en:'Pricing',es:'Precios'}, nAbout:{en:'About',es:'Sobre mí'}, nCta:{en:"Let's talk",es:'Hablemos'},
+  nWork:{en:'Work',es:'Trabajos'}, nAuto:{en:'Automations',es:'Automatizaciones'}, nPrice:{en:'Pricing',es:'Precios'}, nAbout:{en:'About',es:'Nosotros'}, nCta:{en:"Let's talk",es:'Hablemos'},
   nowPlaying:{en:'Now playing:',es:'Ahora en pantalla:'},
-  heroLine:{en:'I design websites that win clients and build the automations that answer them, so no lead ever waits.',es:'Diseño páginas web que consiguen clientes y construyo las automatizaciones que les responden, para que ningún contacto se quede esperando.'},
-  heroRole:{en:'Web design · Make automations · Applied AI · San Salvador, working worldwide',es:'Diseño web · Automatizaciones con Make · IA aplicada · San Salvador, trabajo para todo el mundo'},
-  seeWork:{en:'See my work',es:'Ver mis trabajos'}, hireFiverr:{en:'Hire me on Fiverr',es:'Contrátame en Fiverr'},
+  heroLine:{en:'We design websites that win clients and build the automations that answer them, so no lead ever waits.',es:'Diseñamos páginas web que consiguen clientes y construimos las automatizaciones que les responden, para que ningún contacto se quede esperando.'},
+  heroRole:{en:'Web design · Make automations · Applied AI · Studio in San Salvador, working worldwide',es:'Diseño web · Automatizaciones con Make · IA aplicada · Estudio en San Salvador, trabajamos para todo el mundo'},
+  seeWork:{en:'See our work',es:'Ver nuestros trabajos'}, hireFiverr:{en:'Hire us on Fiverr',es:'Contrátenos en Fiverr'},
   b1:{en:'Custom code, no templates',es:'Código a medida, sin plantillas'}, b2:{en:'Forms that land in Google Sheets',es:'Formularios que llegan a Google Sheets'}, b3:{en:'Instant replies to every lead',es:'Respuesta inmediata a cada contacto'}, b4:{en:'Fixed packages from $120',es:'Paquetes fijos desde $120'},
   wTitle:{en:'Selected work',es:'Trabajos seleccionados'},
-  wLede:{en:'Concept businesses I imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.',es:'Negocios de concepto que imaginé, diseñé y construí de principio a fin, y un agente de ventas real por WhatsApp. Abra cualquier demo y pruébela: las reservas, los calendarios, las cotizaciones y los paneles son interactivos.'},
+  wLede:{en:'Concept businesses we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.',es:'Negocios de concepto que imaginamos, diseñamos y construimos de principio a fin, y un agente de ventas real por WhatsApp. Abra cualquier demo y pruébela: las reservas, los calendarios, las cotizaciones y los paneles son interactivos.'},
   aTitle:{en:'The part your visitors never see.',es:'La parte que sus visitantes no ven.'},
-  aLede:{en:'Every site I ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.',es:'Cada sitio que entrego va conectado a Make. Estos son los flujos diseñados para cada demo: elija uno y vea cómo se mueven los datos.'},
+  aLede:{en:'Every site we ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.',es:'Cada sitio que entregamos va conectado a Make. Estos son los flujos diseñados para cada demo: elija uno y vea cómo se mueven los datos.'},
   pTitle:{en:'Fixed packages. Clear dates.',es:'Paquetes fijos. Fechas claras.'},
-  pLede:{en:"The same three packages I sell on Fiverr. Pick a level to see what's included and how many days it takes.",es:'Los mismos tres paquetes que vendo en Fiverr. Elija un nivel para ver qué incluye y cuántos días toma.'},
+  pLede:{en:"Three fixed packages for each service. Pick a level to see what's included and how many days it takes.",es:'Tres paquetes fijos para cada servicio. Elija un nivel para ver qué incluye y cuántos días toma.'},
   exTitle:{en:'Add-ons',es:'Extras'}, careTitle:{en:'Care plan',es:'Plan de mantenimiento'}, perMonth:{en:' / month',es:' / mes'},
   careText:{en:'A monthly check of your site and automations, up to one hour of changes and error monitoring.',es:'Revisión mensual de su sitio y sus automatizaciones, hasta una hora de cambios y monitoreo de errores.'},
   customTitle:{en:'The whole system',es:'El sistema completo'},
   customText:{en:'Website, automations and an AI agent built together. Custom quote from $1,500, about 20 days.',es:'Sitio web, automatizaciones y un agente de IA construidos juntos. Cotización a medida desde $1,500, unos 20 días.'},
-  pFine:{en:'Prices in USD. Orders and payments go through Fiverr, which adds its own buyer service fee at checkout.',es:'Precios en USD. Los pedidos y pagos se hacen en Fiverr, que agrega su propia tarifa de servicio al comprador al pagar.'},
+  pFine:{en:'Prices in USD. Hire us directly, or through Fiverr if you prefer; Fiverr adds its own buyer service fee at checkout.',es:'Precios en USD. Puede contratarnos directamente o por Fiverr si lo prefiere; Fiverr agrega su propia tarifa de servicio al comprador al pagar.'},
   prTitle:{en:'From first message to launch.',es:'Del primer mensaje al lanzamiento.'},
-  abTitle:{en:'Marketing, design and AI, in one person.',es:'Marketing, diseño e IA en una sola persona.'},
-  whoLine:{en:'Web design, automation and applied AI · San Salvador, El Salvador',es:'Diseño web, automatización e IA aplicada · San Salvador, El Salvador'},
-  bio1:{en:"I'm José Luis Gómez Ruano, a 20-year-old web designer and automation builder from San Salvador. I build websites that make people act, and the systems that answer them the second they do.",es:'Soy José Luis Gómez Ruano, diseñador web y constructor de automatizaciones de 20 años, de San Salvador. Hago páginas que hacen que la gente actúe, y los sistemas que le responden en el segundo en que lo hace.'},
-  bio2:{en:"I'm studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence. Marketing tells me what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.",es:'Estudio la Licenciatura en Marketing Digital en la Universidad Evangélica de El Salvador mientras me formo a fondo en inteligencia artificial. El marketing me dice qué hace actuar a un visitante, el diseño hace que quiera hacerlo, y la automatización se asegura de que nadie espere: los formularios llegan a Google Sheets, el cliente recibe respuesta en segundos y el dueño recibe el aviso en su teléfono.'},
+  abTitle:{en:'Marketing, design and AI, under one roof.',es:'Marketing, diseño e IA bajo un mismo techo.'},
+  whoLine:{en:'CEO and founder · Goru Studio, San Salvador',es:'CEO y fundador · Goru Studio, San Salvador'},
+  bio1:{en:"Goru Studio is a web design, automation and AI studio from San Salvador, founded and led by José Luis Gómez Ruano. We build websites that make people act, and the systems that answer them the second they do.",es:'Goru Studio es un estudio de diseño web, automatización e inteligencia artificial de San Salvador, fundado y dirigido por José Luis Gómez Ruano. Hacemos páginas que hacen que la gente actúe, y los sistemas que le responden en el segundo en que lo hace.'},
+  bio2:{en:"José is studying a Bachelor's in Digital Marketing at Universidad Evangélica de El Salvador while training deeply in artificial intelligence, and that mix shapes how we work. Marketing tells us what makes a visitor act, design makes them want to, and automation makes sure nobody waits: forms land in Google Sheets, customers get a reply in seconds and the owner gets the alert on their phone.",es:'José estudia la Licenciatura en Marketing Digital en la Universidad Evangélica de El Salvador mientras se forma a fondo en inteligencia artificial, y esa mezcla marca cómo trabajamos. El marketing nos dice qué hace actuar a un visitante, el diseño hace que quiera hacerlo, y la automatización se asegura de que nadie espere: los formularios llegan a Google Sheets, el cliente recibe respuesta en segundos y el dueño recibe el aviso en su teléfono.'},
   bio3:{en:'Every page is custom-coded, with no templates or page builders, and tested on desktop and phone before it ships.',es:'Cada página es de código a medida, sin plantillas ni constructores, y se prueba en computadora y celular antes de entregarla.'},
   cTitle:{en:'Your business deserves a site that works this hard.',es:'Su negocio merece un sitio que trabaje así de duro.'},
-  cLede:{en:"Tell me what you sell and what visitors should do. I'll answer with a plan, a price and a delivery date.",es:'Cuénteme qué vende y qué deben hacer sus visitantes. Le respondo con un plan, un precio y una fecha de entrega.'},
-  waBtn:{en:'Message me on WhatsApp',es:'Escríbame por WhatsApp'}, fiverrBtn:{en:'See my Fiverr profile',es:'Ver mi perfil de Fiverr'},
+  cLede:{en:"Tell us what you sell and what visitors should do. We'll answer with a plan, a price and a delivery date.",es:'Cuéntenos qué vende y qué deben hacer sus visitantes. Le respondemos con un plan, un precio y una fecha de entrega.'},
+  waBtn:{en:'Message us on WhatsApp',es:'Escríbanos por WhatsApp'}, fiverrBtn:{en:'See us on Fiverr',es:'Vernos en Fiverr'},
   fName:{en:'Your name',es:'Su nombre'}, fEmail:{en:'Email',es:'Correo'}, fNeed:{en:'I need',es:'Necesito'}, fBudget:{en:'Budget',es:'Presupuesto'}, fMsg:{en:'About your business',es:'Sobre su negocio'}, fSend:{en:'Send',es:'Enviar'},
-  fNote:{en:'This form sends your message straight to my Make automation.',es:'Este formulario envía su mensaje directo a mi automatización en Make.'},
-  okText:{en:"I got your message. I'll reply with a plan, a price and a delivery date.",es:'Recibí su mensaje. Le respondo con un plan, un precio y una fecha de entrega.'},
+  fNote:{en:'This form sends your message straight to our Make automation.',es:'Este formulario envía su mensaje directo a nuestra automatización en Make.'},
+  okText:{en:"We got your message. We'll reply with a plan, a price and a delivery date.",es:'Recibimos su mensaje. Le respondemos con un plan, un precio y una fecha de entrega.'},
   fDemos:{en:'The demo businesses and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.',es:'Los negocios de las demos y los sitios de Veta son proyectos de concepto. El agente de GORU El Salvador se hizo para una tienda real.'},
   fCredits:{en:'Footage and photos in the demos come from Pexels and are credited inside each demo.',es:'Los videos y fotos de las demos son de Pexels y llevan su crédito dentro de cada demo.'}
 };
@@ -556,10 +556,10 @@ const EXTRAS = [
   [{en:'Extra page',es:'Página adicional'},'$80'],
   [{en:'Extra section',es:'Sección adicional'},'$35'],
   [{en:'Copy polish, up to 8 sections',es:'Pulido de textos, hasta 8 secciones'},'$50'],
-  [{en:'Faster delivery, when my schedule allows',es:'Entrega más rápida, si mi agenda lo permite'},'$40–150']
+  [{en:'Faster delivery, when our schedule allows',es:'Entrega más rápida, si nuestra agenda lo permite'},'$40–150']
 ];
 const STEPS = [
-  [{en:'Brief',es:'Brief'},{en:'You tell me what you sell and what visitors should do, by chat or a short form.',es:'Me cuenta qué vende y qué deben hacer sus visitantes, por chat o con un formulario corto.'}],
+  [{en:'Brief',es:'Brief'},{en:'You tell us what you sell and what visitors should do, by chat or a short form.',es:'Nos cuenta qué vende y qué deben hacer sus visitantes, por chat o con un formulario corto.'}],
   [{en:'Proposal',es:'Propuesta'},{en:'Package, price and delivery date, in writing.',es:'Paquete, precio y fecha de entrega, por escrito.'}],
   [{en:'Design',es:'Diseño'},{en:'A first look at the page for your comments.',es:'Una primera vista de la página para sus comentarios.'}],
   [{en:'Build',es:'Construcción'},{en:'Code, content and the Make automations, connected and tested.',es:'Código, contenido y automatizaciones en Make, conectados y probados.'}],
@@ -578,9 +578,9 @@ function applyStatic(){
   document.documentElement.lang = lang;
   $$('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (v) el.textContent = v[lang]; });
   $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
-  const wa = lang === 'es' ? 'Hola José Luis, vi su portafolio y quiero una página para mi negocio.' : 'Hi José Luis, I saw your portfolio and I want a website for my business.';
+  const wa = lang === 'es' ? 'Hola Goru Studio, vi su sitio y quiero una página para mi negocio.' : 'Hi Goru Studio, I saw your website and I want one for my business.';
   $('#waBtn').href = 'https://wa.me/50379178414?text=' + encodeURIComponent(wa);
-  $('#name').setAttribute('aria-label', 'José Luis Gómez');
+  $('#name').setAttribute('aria-label', 'Goru Studio');
 }
 
 /* ---------- hero reel ---------- */
@@ -759,7 +759,7 @@ function drawFlow(){
   svg.style.maxWidth = vertical ? Math.round(VW * 1.3) + 'px' : '';
   svg.style.margin = vertical ? '0 auto' : '';
   svg.setAttribute('aria-label', L(f.tab) + ': ' + cols.map(c => c.map(n => L(n.label)).join(', ')).join(' → '));
-  let h = '<g fill="none" stroke="rgba(238,241,248,.22)" stroke-width="1.6">';
+  let h = '<g fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.6">';
   edgesGeo = [];
   edges.forEach(([c1, r1, c2, r2], idx) => {
     const a = pos[c1][r1], b = pos[c2][r2];
@@ -773,14 +773,14 @@ function drawFlow(){
   h += '</g><g id="dots"></g>';
   cols.forEach((c, ci) => c.forEach((n, ri) => {
     const p = pos[ci][ri];
-    h += `<g transform="translate(${p.x} ${p.y})"><rect width="${nw}" height="${nh}" rx="14" fill="#18203d" stroke="rgba(238,241,248,.14)"/>
-      <g transform="translate(26 ${nh/2})"><circle r="16" fill="rgba(255,176,32,.14)"/><path d="${IC[n.icon]}" fill="none" stroke="#ffb020" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" transform="scale(.9)"/></g>
-      <text x="52" y="${nh/2 - 3}" fill="#eef1f8" font-size="14" font-weight="500" font-family="Poppins,sans-serif">${esc(L(n.label))}</text>
-      <text x="52" y="${nh/2 + 15}" fill="#a6aec2" font-size="11.5" font-family="Poppins,sans-serif">${esc(L(n.sub))}</text></g>`;
+    h += `<g transform="translate(${p.x} ${p.y})"><rect width="${nw}" height="${nh}" rx="14" fill="#19191c" stroke="rgba(255,255,255,.14)"/>
+      <g transform="translate(26 ${nh/2})"><circle r="16" fill="rgba(107,147,255,.16)"/><path d="${IC[n.icon]}" fill="none" stroke="#6b93ff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" transform="scale(.9)"/></g>
+      <text x="52" y="${nh/2 - 3}" fill="#f2f2f3" font-size="14" font-weight="500" font-family="Poppins,sans-serif">${esc(L(n.label))}</text>
+      <text x="52" y="${nh/2 + 15}" fill="#a3a3a9" font-size="11.5" font-family="Poppins,sans-serif">${esc(L(n.sub))}</text></g>`;
   }));
   svg.innerHTML = h;
   const dots = svg.querySelector('#dots');
-  edgesGeo.forEach(g => { g.path = svg.querySelector('#' + g.id); g.len = g.path.getTotalLength(); const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 4); c.setAttribute('fill', '#ffb020'); dots.appendChild(c); g.dot = c; });
+  edgesGeo.forEach(g => { g.path = svg.querySelector('#' + g.id); g.len = g.path.getTotalLength(); const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', 4); c.setAttribute('fill', '#6b93ff'); dots.appendChild(c); g.dot = c; });
   flowFrame(performance.now());
 }
 function flowFrame(now){
@@ -807,7 +807,7 @@ function renderPricing(){
     <div class="price"><b data-p="${t.p}">$${t.p.toLocaleString('en-US')}</b><span>${lang === 'es' ? 'pago único' : 'one-time'}</span></div>
     <span class="days"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.4 1.6"/></svg>${t.d} ${lang === 'es' ? 'días de entrega' : 'days delivery'}</span>
     <ul class="inc">${L(t.i).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-    <a class="btn pri" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener">${lang === 'es' ? 'Pedir en Fiverr' : 'Order on Fiverr'}</a></article>`; }).join('');
+    <a class="btn pri" href="https://wa.me/50379178414?text=${encodeURIComponent(lang === 'es' ? `Hola Goru Studio, me interesa el paquete ${lvl[pick[s.k]]} de "${L(s.n)}" ($${t.p}).` : `Hi Goru Studio, I'm interested in the ${lvl[pick[s.k]]} "${L(s.n)}" package ($${t.p}).`)}" target="_blank" rel="noopener">${lang === 'es' ? 'Pedir este paquete' : 'Ask for this package'}</a></article>`; }).join('');
   $('#extras').innerHTML = EXTRAS.map(([a, b]) => `<dt>${esc(L(a))}</dt><dd>${b}</dd>`).join('');
 }
 $('#pgrid').addEventListener('click', e => {
@@ -859,7 +859,7 @@ $('#cform').addEventListener('submit', async e => {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent = lang === 'es' ? 'Revise su correo.' : 'Please check your email.'; $('#c-email').focus(); return; }
   if ($('#c-web').value || Date.now() - started < 2500){ err.textContent = lang === 'es' ? 'Intente de nuevo en un momento.' : 'Please try again in a moment.'; return; }
   const btn = $('#csend'); btn.disabled = true;
-  const body = new URLSearchParams({name, email, need: $('#c-need').value, budget: $('#c-budget').value, message: $('#c-msg').value.trim(), language: lang, source: 'portfolio', submitted_at: new Date().toISOString()});
+  const body = new URLSearchParams({name, email, need: $('#c-need').value, budget: $('#c-budget').value, message: $('#c-msg').value.trim(), language: lang, source: 'goru-studio-site', submitted_at: new Date().toISOString()});
   let sent = false;
   try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000); await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body, signal:c.signal}); clearTimeout(t); sent = true; } catch (_) {}
   btn.disabled = false;
