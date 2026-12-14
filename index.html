@@ -69,6 +69,7 @@ p,li,dd{text-wrap:pretty}
   <nav class="links" aria-label="Main">
     <a class="hide-m" href="#work" data-t="nWork">Work</a>
     <a class="hide-m" href="#automations" data-t="nAuto">Automations</a>
+    <a class="hide-m" href="#code" data-t="nCode">Code</a>
     <a class="hide-m" href="#pricing" data-t="nPrice">Pricing</a>
     <a class="hide-m" href="#about" data-t="nAbout">About</a>
     <span class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true"><span>EN</span></button><button type="button" data-lang="es" aria-pressed="false"><span>ES</span></button></span>
@@ -139,7 +140,7 @@ p,li,dd{text-wrap:pretty}
     </div>
     <div class="hcopy" id="hcopy">
       <p class="rise d1" data-t="heroLine">We design websites that win clients and build the automations that answer them, so no lead ever waits.</p>
-      <p class="role rise d2" data-t="heroRole">Web design · Make automations · Applied AI · Studio in San Salvador, working worldwide</p>
+      <p class="role rise d2" data-t="heroRole">Web design · Web apps · n8n and Make automations · Applied AI · Studio in San Salvador, working worldwide</p>
       <div class="cta rise d3"><a class="btn pri" href="#work" data-t="seeWork">See our work</a><a class="btn" href="https://www.fiverr.com/jose_ruano27" target="_blank" rel="noopener" data-t="hireFiverr">Hire us on Fiverr</a></div>
     </div>
     <div class="strip rise d3" id="strip"><ul>
@@ -189,6 +190,9 @@ p,li,dd{text-wrap:pretty}
 .wmedia{position:relative;border-radius:16px;overflow:hidden;background:#0a0a0b;box-shadow:0 0 0 1px var(--line)}
 .wmedia .bar{height:30px}
 .wmedia video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.wapp{background:#e3ece8;display:grid;place-items:center;padding:clamp(18px,3vw,36px) 12px}
+.phone{height:min(600px,68vh);aspect-ratio:9/19;border-radius:36px;background:#0a0a0b;padding:9px;box-shadow:0 30px 60px -30px rgba(10,10,11,.45)}
+.phone iframe{display:block;width:100%;height:100%;border:0;border-radius:28px;background:#eef2f1}
 .tag{position:absolute;right:12px;bottom:12px;font-size:12px;background:rgba(10,10,11,.72);color:#fff;border-radius:8px;padding:5px 10px;backdrop-filter:blur(4px)}
 .chat{background:#0b141a;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--nline);display:flex;flex-direction:column;height:min(62vh,540px)}
 .chat .ch{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#1f2c34;color:#e9edef;font-size:14px}
@@ -205,11 +209,11 @@ p,li,dd{text-wrap:pretty}
 .typing i{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{50%{opacity:.25}}
-@media(max-width:900px){.wcard{position:relative;top:auto}.wbox{grid-template-columns:minmax(0,1fr);min-height:0}.wmedia,.chat{order:-1}.chat{height:440px}}
+@media(max-width:900px){.phone{height:min(580px,80vh)}.wcard{position:relative;top:auto}.wbox{grid-template-columns:minmax(0,1fr);min-height:0}.wmedia,.chat{order:-1}.chat{height:440px}}
 </style>
 <section class="band" id="work" aria-labelledby="w-title">
   <div class="wrap">
-    <div class="whead"><h2 id="w-title" data-t="wTitle">Selected work</h2><p class="lede" data-t="wLede">Concept businesses we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.</p></div>
+    <div class="whead"><h2 id="w-title" data-t="wTitle">Selected work</h2><p class="lede" data-t="wLede">Concept businesses and a web app we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.</p></div>
     <div class="stack" id="stack"></div>
   </div>
 </section>
@@ -233,10 +237,32 @@ p,li,dd{text-wrap:pretty}
 <section class="band night" id="automations" aria-labelledby="a-title">
   <div class="wrap">
     <h2 id="a-title" data-t="aTitle">The part your visitors never see.</h2>
-    <p class="lede" data-t="aLede">Every site we ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.</p>
+    <p class="lede" data-t="aLede">Every site we ship comes wired to Make. These are the flows designed for each demo, plus our lead intake built in n8n and Make: pick one and watch the data move.</p>
     <div class="tabs" role="tablist" aria-label="Automations" id="tabs"></div>
     <div class="canvas" role="tabpanel" id="panel" aria-live="polite"><div class="grid" aria-hidden="true"></div><svg id="flow" role="img" aria-label=""></svg></div>
     <div class="flowsum"><div><h3 id="fTitle"></h3><p id="fDesc"></p></div><ol class="when" id="fWhen"></ol></div>
+  </div>
+</section>
+
+<style>
+.crows{margin-top:40px;border-bottom:1px solid var(--line)}
+.crow{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.15fr) minmax(0,1.1fr);gap:clamp(16px,3vw,48px);padding:30px 0;border-top:1px solid var(--line)}
+.crow h3{font-size:clamp(24px,2.2vw,32px);margin-bottom:6px}
+.crow .ck{font-size:14px;color:var(--mut);margin:0}
+.crow .cd{margin:0 0 12px;color:var(--ink2)}
+.crow .cs{margin:0;font-size:14px;color:var(--mut)}
+.cfacts{margin:0;display:grid;gap:12px;font-size:14.5px}
+.cfacts div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}
+.cfacts dt{font-weight:500;color:var(--blue)}
+.cfacts dd{margin:0;color:var(--ink2)}
+@media(max-width:860px){.crow{grid-template-columns:minmax(0,1fr);gap:12px}.cfacts div{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+<section class="band" id="code" aria-labelledby="k-title">
+  <div class="wrap">
+    <h2 id="k-title" data-t="kTitle">Under the hood: code we can defend.</h2>
+    <p class="lede" data-t="kLede">Three portfolio projects built like production work, with tests, security and deployment.</p>
+    <div class="crows" id="crows"></div>
+    <p class="fine" data-t="kFine">The repositories are private for now. We can walk you through the code on a call.</p>
   </div>
 </section>
 
@@ -418,7 +444,7 @@ footer .cr{flex-basis:100%;font-size:13px}
 <footer>
   <div class="wrap">
     <span>© 2026 Goru Studio · San Salvador, El Salvador · CEO: José Luis Gómez Ruano</span>
-    <span data-t="fDemos">The demo businesses and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.</span>
+    <span data-t="fDemos">The demo businesses, the Núcleo app and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.</span>
     <span class="cr" data-t="fCredits">Footage and photos in the demos come from Pexels and are credited inside each demo.</span>
   </div>
 </footer>
@@ -442,16 +468,16 @@ const L = o => (o && typeof o === 'object' && 'en' in o) ? o[lang] : o;
 /* ---------- copy ---------- */
 const T = {
   skip:{en:'Skip to the work',es:'Ir a los trabajos'},
-  nWork:{en:'Work',es:'Trabajos'}, nAuto:{en:'Automations',es:'Automatizaciones'}, nPrice:{en:'Pricing',es:'Precios'}, nAbout:{en:'About',es:'Nosotros'}, nCta:{en:"Let's talk",es:'Hablemos'},
+  nWork:{en:'Work',es:'Trabajos'}, nAuto:{en:'Automations',es:'Automatizaciones'}, nCode:{en:'Code',es:'Código'}, nPrice:{en:'Pricing',es:'Precios'}, nAbout:{en:'About',es:'Nosotros'}, nCta:{en:"Let's talk",es:'Hablemos'},
   nowPlaying:{en:'Now playing:',es:'Ahora en pantalla:'},
   heroLine:{en:'We design websites that win clients and build the automations that answer them, so no lead ever waits.',es:'Diseñamos páginas web que consiguen clientes y construimos las automatizaciones que les responden, para que ningún contacto se quede esperando.'},
-  heroRole:{en:'Web design · Make automations · Applied AI · Studio in San Salvador, working worldwide',es:'Diseño web · Automatizaciones con Make · IA aplicada · Estudio en San Salvador, trabajamos para todo el mundo'},
+  heroRole:{en:'Web design · Web apps · n8n and Make automations · Applied AI · Studio in San Salvador, working worldwide',es:'Diseño web · Apps web · Automatizaciones con n8n y Make · IA aplicada · Estudio en San Salvador, trabajamos para todo el mundo'},
   seeWork:{en:'See our work',es:'Ver nuestros trabajos'}, hireFiverr:{en:'Hire us on Fiverr',es:'Contrátenos en Fiverr'},
   b1:{en:'Custom code, no templates',es:'Código a medida, sin plantillas'}, b2:{en:'Forms that land in Google Sheets',es:'Formularios que llegan a Google Sheets'}, b3:{en:'Instant replies to every lead',es:'Respuesta inmediata a cada contacto'}, b4:{en:'Fixed packages from $120',es:'Paquetes fijos desde $120'},
   wTitle:{en:'Selected work',es:'Trabajos seleccionados'},
-  wLede:{en:'Concept businesses we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.',es:'Negocios de concepto que imaginamos, diseñamos y construimos de principio a fin, y un agente de ventas real por WhatsApp. Abra cualquier demo y pruébela: las reservas, los calendarios, las cotizaciones y los paneles son interactivos.'},
+  wLede:{en:'Concept businesses and a web app we imagined, designed and built end to end, plus a real WhatsApp sales agent. Open any demo and try it: bookings, calendars, quotes and dashboards are all interactive.',es:'Negocios y una app web de concepto que imaginamos, diseñamos y construimos de principio a fin, y un agente de ventas real por WhatsApp. Abra cualquier demo y pruébela: las reservas, los calendarios, las cotizaciones y los paneles son interactivos.'},
   aTitle:{en:'The part your visitors never see.',es:'La parte que sus visitantes no ven.'},
-  aLede:{en:'Every site we ship comes wired to Make. These are the flows designed for each demo: pick one and watch the data move.',es:'Cada sitio que entregamos va conectado a Make. Estos son los flujos diseñados para cada demo: elija uno y vea cómo se mueven los datos.'},
+  aLede:{en:'Every site we ship comes wired to Make. These are the flows designed for each demo, plus our lead intake built in n8n and Make: pick one and watch the data move.',es:'Cada sitio que entregamos va conectado a Make. Estos son los flujos diseñados para cada demo, más nuestra captura de contactos hecha en n8n y Make: elija uno y vea cómo se mueven los datos.'},
   pTitle:{en:'Fixed packages. Clear dates.',es:'Paquetes fijos. Fechas claras.'},
   pLede:{en:"Three fixed packages for each service. Pick a level to see what's included and how many days it takes.",es:'Tres paquetes fijos para cada servicio. Elija un nivel para ver qué incluye y cuántos días toma.'},
   exTitle:{en:'Add-ons',es:'Extras'}, careTitle:{en:'Care plan',es:'Plan de mantenimiento'}, perMonth:{en:' / month',es:' / mes'},
@@ -471,7 +497,10 @@ const T = {
   fName:{en:'Your name',es:'Su nombre'}, fEmail:{en:'Email',es:'Correo'}, fNeed:{en:'I need',es:'Necesito'}, fBudget:{en:'Budget',es:'Presupuesto'}, fMsg:{en:'About your business',es:'Sobre su negocio'}, fSend:{en:'Send',es:'Enviar'},
   fNote:{en:'This form sends your message straight to our Make automation.',es:'Este formulario envía su mensaje directo a nuestra automatización en Make.'},
   okText:{en:"We got your message. We'll reply with a plan, a price and a delivery date.",es:'Recibimos su mensaje. Le respondemos con un plan, un precio y una fecha de entrega.'},
-  fDemos:{en:'The demo businesses and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.',es:'Los negocios de las demos y los sitios de Veta son proyectos de concepto. El agente de GORU El Salvador se hizo para una tienda real.'},
+  fDemos:{en:'The demo businesses, the Núcleo app and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.',es:'Los negocios de las demos, la app Núcleo y los sitios de Veta son proyectos de concepto. El agente de GORU El Salvador se hizo para una tienda real.'},
+  kTitle:{en:'Under the hood: code we can defend.',es:'Por dentro: código que podemos defender.'},
+  kLede:{en:'Three portfolio projects built like production work, with tests, security and deployment. They show how we work when a client needs more than a website.',es:'Tres proyectos de portafolio hechos como trabajo de producción, con pruebas, seguridad y despliegue. Muestran cómo trabajamos cuando un cliente necesita más que una página web.'},
+  kFine:{en:'The repositories are private for now. We can walk you through the code on a call.',es:'Los repositorios son privados por ahora. Podemos mostrarle el código en una llamada.'},
   fCredits:{en:'Footage and photos in the demos come from Pexels and are credited inside each demo.',es:'Los videos y fotos de las demos son de Pexels y llevan su crédito dentro de cada demo.'}
 };
 
@@ -504,6 +533,12 @@ const PROJECTS = [
    links:[['index',{en:'Veta · studio',es:'Veta · estudio'}],['hotel',{en:'Obsidiana · hotel',es:'Obsidiana · hotel'}],['saas',{en:'Rumbo · AI sales',es:'Rumbo · ventas con IA'}],['relojeria',{en:'Meridiano 38 · watches',es:'Meridiano 38 · relojería'}],['automotriz',{en:'Cierzo E1 · electric car',es:'Cierzo E1 · auto eléctrico'}],['dashboard',{en:'La Neblina · dashboard',es:'La Neblina · panel'}]],
    flowLabel:{en:'Stack',es:'Tecnología'},
    flow:{en:'Next.js, React, GSAP and Tailwind. Tested on desktop, tablet and phone with zero automatic accessibility violations.',es:'Next.js, React, GSAP y Tailwind. Probado en computadora, tableta y celular, sin infracciones en las pruebas automáticas de accesibilidad.'}},
+  {k:'nucleo', slug:'nucleo', app:true, noFlow:true, name:'Núcleo',
+   type:{en:'Concept web app · Pelvic floor trainer',es:'App web de concepto · Entrenador de suelo pélvico'},
+   desc:{en:'A guided Kegel exercise coach that installs on the phone and works offline. A ring paces every squeeze and release, and progress stays on the device, with no account. Try it right here.',es:'Un entrenador guiado de ejercicios de Kegel que se instala en el celular y funciona sin conexión. Un anillo marca cada contracción y relajación, y el progreso se queda en el dispositivo, sin cuenta. Pruébelo aquí mismo.'},
+   feat:{en:['Three programs with three levels each, timed second by second','Streak, weekly chart and a five-week calendar','Daily reminder for your own calendar, in Spanish and English','General guidance only, with a clear note to see a health professional'],es:['Tres programas con tres niveles cada uno, medidos segundo a segundo','Racha, gráfica semanal y calendario de cinco semanas','Recordatorio diario para su propio calendario, en español e inglés','Solo información general, con una nota clara para consultar a un profesional de salud']},
+   flowLabel:{en:'Stack',es:'Tecnología'},
+   flow:{en:'React 19, TypeScript and Vite, installable PWA. 25 automated tests cover the session engine, streaks and every screen.',es:'React 19, TypeScript y Vite, PWA instalable. 25 pruebas automáticas cubren el motor de sesiones, las rachas y cada pantalla.'}},
   {k:'goru', real:true, name:'GORU El Salvador',
    type:{en:'Real project · WhatsApp sales agent',es:'Proyecto real · Agente de ventas por WhatsApp'},
    desc:{en:'A consultative sales assistant for a shop that sells phone accessories across El Salvador through WhatsApp and delivers with Pedidos Express. It answers prices, checks compatibility, quotes delivery to the customer’s town and confirms orders, and it hands over to a person whenever it should. Built for small shops that sell on WhatsApp and can’t answer every chat on time.',es:'Un asistente de ventas consultivo para una tienda que vende accesorios para celular en todo El Salvador por WhatsApp y entrega con Pedidos Express. Responde precios, revisa compatibilidad, cotiza la entrega a la ciudad del cliente y confirma pedidos, y pasa a una persona cuando corresponde. Hecho para tiendas pequeñas que venden por WhatsApp y no alcanzan a contestar cada chat a tiempo.'},
@@ -535,7 +570,12 @@ const FLOWS = {
     desc:{en:'The AI model proposes the reply and the next action; a rules engine in Make validates it against the catalog, stock and delivery points in Google Sheets. Nothing with a price leaves unchecked, and the owner can take over the chat at any time.',es:'El modelo de IA propone la respuesta y la siguiente acción; un motor de reglas en Make la valida contra el catálogo, las existencias y los puntos de entrega en Google Sheets. Nada con un precio sale sin revisión, y el dueño puede tomar el chat cuando quiera.'},
     cols:[[N({en:'Customer',es:'Cliente'},{en:'WhatsApp',es:'WhatsApp'},'chat')],[N({en:'Receiver',es:'Receptor'},{en:'Make',es:'Make'},'make')],[N({en:'AI model',es:'Modelo de IA'},{en:'Writes the reply',es:'Redacta la respuesta'},'ai'),N({en:'Catalog',es:'Catálogo'},{en:'Google Sheets',es:'Google Sheets'},'sheet')],[N({en:'Rules engine',es:'Motor de reglas'},{en:'Checks every amount',es:'Revisa cada monto'},'shield')],[N({en:'Reply',es:'Respuesta'},{en:'Back to WhatsApp',es:'De vuelta a WhatsApp'},'chat'),N({en:'Order + label',es:'Pedido + rótulo'},{en:'Alert to the owner',es:'Aviso al dueño'},'bell'),N({en:'Hand-off',es:'Paso a persona'},{en:'Complaints, wholesale',es:'Reclamos, mayoreo'},'person')]],
     edges:[[0,0,1,0],[1,0,2,0],[2,1,2,0],[2,0,3,0],[3,0,4,0],[3,0,4,1],[3,0,4,2]],
-    when:[[{en:'Every message',es:'Cada mensaje'},{en:'Answered with verified prices and the customer’s delivery options.',es:'Respondido con precios verificados y las opciones de entrega del cliente.'}],[{en:'Clear yes',es:'Un sí claro'},{en:'Order registered, stock reserved, label sent to the owner.',es:'Pedido registrado, existencias reservadas y rótulo enviado al dueño.'}],[{en:'When it should',es:'Cuando corresponde'},{en:'A person takes over: complaints, warranty, wholesale.',es:'Una persona toma el chat: reclamos, garantía, mayoreo.'}]]}
+    when:[[{en:'Every message',es:'Cada mensaje'},{en:'Answered with verified prices and the customer’s delivery options.',es:'Respondido con precios verificados y las opciones de entrega del cliente.'}],[{en:'Clear yes',es:'Un sí claro'},{en:'Order registered, stock reserved, label sent to the owner.',es:'Pedido registrado, existencias reservadas y rótulo enviado al dueño.'}],[{en:'When it should',es:'Cuando corresponde'},{en:'A person takes over: complaints, warranty, wholesale.',es:'Una persona toma el chat: reclamos, garantía, mayoreo.'}]]},
+  intake:{tab:{en:'Lead intake (n8n + Make)',es:'Captura de contactos (n8n + Make)'}, title:{en:'Every lead scored by AI and checked by code.',es:'Cada contacto lo califica la IA y lo revisa el código.'},
+    desc:{en:'A form posts to a webhook protected by a shared key. The flow validates the data, skips leads that are already saved, asks the AI for a score in a fixed JSON format and checks that answer in code before saving. Built twice: in n8n with monday.com and in Make with Google Sheets.',es:'Un formulario envía los datos a un webhook protegido con una clave compartida. El flujo valida los datos, omite contactos que ya están guardados, le pide a la IA una calificación en un formato JSON fijo y revisa esa respuesta con código antes de guardar. Hecho dos veces: en n8n con monday.com y en Make con Google Sheets.'},
+    cols:[[N({en:'Lead form',es:'Formulario'},{en:'Any website',es:'Cualquier sitio'},'form')],[N({en:'Webhook',es:'Webhook'},{en:'Shared key',es:'Clave compartida'},'make')],[N({en:'Validate',es:'Validar'},{en:'Fields + dedupe',es:'Sin duplicados'},'person')],[N({en:'AI score',es:'Puntaje IA'},{en:'JSON format',es:'Formato JSON'},'ai'),N({en:'Guardrails',es:'Guardas'},{en:'Checked in code',es:'Con código'},'shield')],[N({en:'CRM item',es:'Registro'},{en:'monday · Sheets',es:'monday · Sheets'},'sheet'),N({en:'Team alert',es:'Aviso al equipo'},{en:'Hot or review',es:'Si es caliente'},'bell')]],
+    edges:[[0,0,1,0],[1,0,2,0],[2,0,3,0],[3,0,3,1],[3,1,4,0],[3,1,4,1]],
+    when:[[{en:'Instantly',es:'Al instante'},{en:'Bad data gets a clear error; bots get a quiet reply and nothing is saved.',es:'Los datos malos reciben un error claro; los bots, una respuesta silenciosa, y no se guarda nada.'}],[{en:'Same run',es:'En la misma ejecución'},{en:'The AI scores the lead from 0 to 100; anything odd, or an AI outage, goes to a person for review.',es:'La IA califica el contacto de 0 a 100; cualquier respuesta rara, o una caída de la IA, pasa a revisión de una persona.'}],[{en:'Hot leads',es:'Contactos calientes'},{en:'The team gets an alert, and a form sent twice still creates one record.',es:'El equipo recibe un aviso, y un formulario enviado dos veces crea un solo registro.'}]]}
 };
 const SERVICES = [
   {k:'landing', n:{en:'Landing page that wins clients',es:'Landing page que consigue clientes'}, f:{en:'One page built to turn visitors into messages or bookings.',es:'Una página hecha para convertir visitas en mensajes o reservas.'},
@@ -587,7 +627,7 @@ function applyStatic(){
 }
 
 /* ---------- hero reel ---------- */
-const REEL = PROJECTS.filter(p => !p.real);
+const REEL = PROJECTS.filter(p => !p.real && !p.app);
 const screen = $('#screen');
 screen.innerHTML = REEL.map((p, i) => `<video muted playsinline preload="${i ? 'none' : 'auto'}" poster="media/rec-${p.slug}.webp" data-src="media/rec-${p.slug}.mp4"${i ? '' : ' src="media/rec-' + p.slug + '.mp4"'}></video>`).join('');
 const reelV = [...screen.querySelectorAll('video')];
@@ -641,7 +681,7 @@ function heroFrame(dt){
 /* ---------- marquee reacts to scroll direction ---------- */
 const mtrack = $('#mtrack');
 function fillMarquee(){
-  const words = lang === 'es' ? ['Landing pages','Sitios web para negocios','Automatizaciones con Make','Asistentes de IA','Agentes de WhatsApp','Formularios a Google Sheets'] : ['Landing pages','Business websites','Make automations','AI assistants','WhatsApp agents','Forms to Google Sheets'];
+  const words = lang === 'es' ? ['Landing pages','Sitios web para negocios','Apps web','Automatizaciones con n8n y Make','Asistentes de IA','Agentes de WhatsApp','Formularios a Google Sheets'] : ['Landing pages','Business websites','Web apps','n8n and Make automations','AI assistants','WhatsApp agents','Forms to Google Sheets'];
   const set = words.map(w => `<span>${esc(w)}</span>`).join('');
   mtrack.innerHTML = set + set + set;
 }
@@ -687,22 +727,26 @@ async function playChat(){
   await wait(4500); if (my === chatRun) playChat();
 }
 function renderWork(){
-  const demo = lang === 'es' ? 'Abrir la demo' : 'Open live demo', how = lang === 'es' ? 'Ver la automatización' : 'See the automation', concept = lang === 'es' ? 'Proyecto de concepto' : 'Concept project';
+  const demo = lang === 'es' ? 'Abrir la demo' : 'Open live demo', openApp = lang === 'es' ? 'Abrir la app' : 'Open the app', how = lang === 'es' ? 'Ver la automatización' : 'See the automation', concept = lang === 'es' ? 'Proyecto de concepto' : 'Concept project';
   stack.innerHTML = PROJECTS.map((p, i) => `<article class="wcard${p.real ? ' real' : ''}" style="--i:${i}" data-k="${p.k}"><div class="wbox">
     <div><p class="wtype">${esc(L(p.type))}</p><h3>${esc(p.name)}</h3><p class="desc">${esc(L(p.desc))}</p>
       <ul class="feat">${L(p.feat).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
       ${p.links ? `<ul class="vlinks" aria-label="${lang === 'es' ? 'Sitios de Veta' : 'Veta sites'}">${p.links.map(([h, t]) => `<li><a href="work/${p.slug}/${h}.html">${esc(L(t))}</a></li>`).join('')}</ul>` : ''}
       <p class="flowline"><b>${p.flowLabel ? esc(L(p.flowLabel)) : (lang === 'es' ? 'Automatización' : 'Automation')}</b>${esc(L(p.flow))}</p>
-      <div class="wact">${p.real ? '' : `<a class="btn pri" href="work/${p.slug}/index.html">${demo} ${ICON.arrow}</a>`}${p.noFlow ? '' : `<a class="btn${p.real ? ' pri' : ''}" href="#automations" data-flow="${p.k}">${ICON.flow} ${how}</a>`}</div></div>
-    ${p.real ? chatHTML() : `<div class="wmedia"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.url)}</span></div><video muted playsinline loop preload="none" poster="media/rec-${p.slug}.webp" data-src="media/rec-${p.slug}.mp4" aria-label="${esc(p.name)} screen recording"></video><span class="tag">${concept}</span></div>`}
+      <div class="wact">${p.real ? '' : `<a class="btn pri" href="work/${p.slug}/index.html">${p.app ? openApp : demo} ${ICON.arrow}</a>`}${p.noFlow ? '' : `<a class="btn${p.real ? ' pri' : ''}" href="#automations" data-flow="${p.k}">${ICON.flow} ${how}</a>`}</div></div>
+    ${p.real ? chatHTML() : p.app ? `<div class="wmedia wapp"><div class="phone"><iframe data-src="work/${p.slug}/index.html" title="${esc(p.name)}, ${lang === 'es' ? 'app en vivo' : 'live app'}"></iframe></div><span class="tag">${concept}</span></div>` : `<div class="wmedia"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(p.url)}</span></div><video muted playsinline loop preload="none" poster="media/rec-${p.slug}.webp" data-src="media/rec-${p.slug}.mp4" aria-label="${esc(p.name)} screen recording"></video><span class="tag">${concept}</span></div>`}
   </div></article>`).join('');
   stack.querySelectorAll('video').forEach(v => vidIO.observe(v));
+  stack.querySelectorAll('iframe[data-src]').forEach(f => frameIO.observe(f));
   chatIO.disconnect(); const c = stack.querySelector('.chat'); if (c) chatIO.observe(c);
 }
 const vidIO = new IntersectionObserver(es => es.forEach(e => {
   const v = e.target;
   if (e.isIntersecting){ if (!v.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause();
 }), {threshold: .25});
+const frameIO = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !e.target.src){ e.target.src = e.target.dataset.src; frameIO.unobserve(e.target); }
+}), {rootMargin: '400px 0px'});
 let chatStarted = false;
 const chatIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !chatStarted){ chatStarted = true; playChat(); } }), {threshold: .3});
 stack.addEventListener('click', e => { const a = e.target.closest('[data-flow]'); if (a) setFlow(a.dataset.flow); });
@@ -871,10 +915,31 @@ $('#cform').addEventListener('submit', async e => {
   $('#cform').style.display = 'none'; $('#cok').classList.add('show'); $('#cok').focus();
 });
 
+/* ---------- code projects ---------- */
+const CODE = [
+  {name:{en:'Goru Asistente',es:'Goru Asistente'}, type:{en:'RAG assistant · Full-stack',es:'Asistente RAG · Full-stack'},
+   desc:{en:'A support assistant that answers only from the studio’s own documents and shows the sources it used. When the documents don’t cover a question, it says so instead of guessing.',es:'Un asistente de atención que responde solo con los documentos del estudio y muestra las fuentes que usó. Si los documentos no cubren una pregunta, lo dice en vez de inventar.'},
+   stack:'React · TypeScript · Node.js/Express · MongoDB Atlas Vector Search · Claude · Docker · GitHub Actions',
+   facts:[[{en:'Tests',es:'Pruebas'},{en:'19 automated tests, plus 2 that run against a real MongoDB in CI',es:'19 pruebas automáticas, más 2 que corren contra un MongoDB real en CI'}],[{en:'Security',es:'Seguridad'},{en:'OWASP measures: security headers, CORS allow-list, rate limits, input validation and prompt-injection defense',es:'Medidas OWASP: cabeceras de seguridad, lista de CORS, límite de peticiones, validación de datos y defensa contra inyección de prompts'}],[{en:'Deploy',es:'Despliegue'},{en:'Docker image and a Google Cloud Run pipeline, ready to publish',es:'Imagen Docker y pipeline a Google Cloud Run, listo para publicar'}]]},
+  {name:{en:'n8n workflows',es:'Flujos en n8n'}, type:{en:'Automation · n8n',es:'Automatización · n8n'},
+   desc:{en:'Lead intake with AI scoring, a support desk that asks the RAG assistant or hands the case to a person, and a weekly report from monday.com where code computes the numbers and the AI writes the summary.',es:'Captura de contactos con calificación por IA, una mesa de ayuda que consulta al asistente RAG o pasa el caso a una persona, y un reporte semanal desde monday.com donde el código calcula las cifras y la IA redacta el resumen.'},
+   stack:'n8n · monday.com GraphQL · Claude · Docker',
+   facts:[[{en:'Tests',es:'Pruebas'},{en:'15 unit tests and 14 end-to-end paths in a real n8n, on every push',es:'15 pruebas unitarias y 14 recorridos completos en un n8n real, en cada push'}],[{en:'Reliability',es:'Confiabilidad'},{en:'No duplicates, retries with backoff and a global error alert that never forwards customer data',es:'Sin duplicados, reintentos con espera y un aviso global de errores que nunca reenvía datos de clientes'}]]},
+  {name:{en:'Make version',es:'Versión en Make'}, type:{en:'Automation · Make',es:'Automatización · Make'},
+   desc:{en:'The same lead intake as a Make scenario that writes to Google Sheets: shared-key webhook, dedupe, AI classification with guardrails and Break retries on every external call.',es:'La misma captura de contactos como escenario de Make que escribe en Google Sheets: webhook con clave compartida, sin duplicados, clasificación con IA y guardas, y reintentos con Break en cada llamada externa.'},
+   stack:'Make · Google Sheets · Make AI',
+   facts:[[{en:'Tests',es:'Pruebas'},{en:'The blueprint is generated from code and checked by 8 unit tests',es:'El blueprint se genera desde código y lo revisan 8 pruebas unitarias'}],[{en:'Status',es:'Estado'},{en:'Final live run inside Make in progress',es:'Prueba final en vivo dentro de Make en curso'}]]}
+];
+function renderCode(){
+  $('#crows').innerHTML = CODE.map(c => `<article class="crow"><div><h3>${esc(L(c.name))}</h3><p class="ck">${esc(L(c.type))}</p></div>
+    <div><p class="cd">${esc(L(c.desc))}</p><p class="cs">${esc(c.stack)}</p></div>
+    <dl class="cfacts">${c.facts.map(([a, b]) => `<div><dt>${esc(L(a))}</dt><dd>${esc(L(b))}</dd></div>`).join('')}</dl></article>`).join('');
+}
+
 /* ---------- language ---------- */
 function setLang(l){
   lang = l; try { localStorage.setItem('jlg-lang', l); } catch (_) {}
-  applyStatic(); fillMarquee(); renderWork(); renderTabs(); setFlow(flowK); renderPricing(); renderProcess(); renderAbout(); renderForm();
+  applyStatic(); fillMarquee(); renderWork(); renderTabs(); setFlow(flowK); renderCode(); renderPricing(); renderProcess(); renderAbout(); renderForm();
   if (reelI >= 0) $('#reelName').textContent = REEL[reelI].name + ' · ' + L(REEL[reelI].type).split(' · ')[0];
   chatStarted = false; chatRun++;
 }
