@@ -251,6 +251,9 @@ p,li,dd{text-wrap:pretty}
 .crow .ck{font-size:14px;color:var(--mut);margin:0}
 .crow .cd{margin:0 0 12px;color:var(--ink2)}
 .crow .cs{margin:0;font-size:14px;color:var(--mut)}
+.crepo{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14px;font-weight:500;color:var(--blue);text-decoration:none;min-height:44px}
+.crepo svg{width:14px;height:14px}
+@media (hover:hover) and (pointer:fine){.crepo:hover{text-decoration:underline}}
 .cfacts{margin:0;display:grid;gap:12px;font-size:14.5px}
 .cfacts div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}
 .cfacts dt{font-weight:500;color:var(--blue)}
@@ -262,7 +265,7 @@ p,li,dd{text-wrap:pretty}
     <h2 id="k-title" data-t="kTitle">Under the hood: code we can defend.</h2>
     <p class="lede" data-t="kLede">Three portfolio projects built like production work, with tests, security and deployment.</p>
     <div class="crows" id="crows"></div>
-    <p class="fine" data-t="kFine">The repositories are private for now. We can walk you through the code on a call.</p>
+    <p class="fine" data-t="kFine">Each repository has a README that explains how it works and how to run the tests.</p>
   </div>
 </section>
 
@@ -500,7 +503,7 @@ const T = {
   fDemos:{en:'The demo businesses, the Núcleo app and the Veta sites are concept projects. The GORU El Salvador agent was built for a real shop.',es:'Los negocios de las demos, la app Núcleo y los sitios de Veta son proyectos de concepto. El agente de GORU El Salvador se hizo para una tienda real.'},
   kTitle:{en:'Under the hood: code we can defend.',es:'Por dentro: código que podemos defender.'},
   kLede:{en:'Three portfolio projects built like production work, with tests, security and deployment. They show how we work when a client needs more than a website.',es:'Tres proyectos de portafolio hechos como trabajo de producción, con pruebas, seguridad y despliegue. Muestran cómo trabajamos cuando un cliente necesita más que una página web.'},
-  kFine:{en:'The repositories are private for now. We can walk you through the code on a call.',es:'Los repositorios son privados por ahora. Podemos mostrarle el código en una llamada.'},
+  kFine:{en:'Each repository has a README that explains how it works and how to run the tests.',es:'Cada repositorio tiene un README que explica cómo funciona y cómo correr las pruebas.'},
   fCredits:{en:'Footage and photos in the demos come from Pexels and are credited inside each demo.',es:'Los videos y fotos de las demos son de Pexels y llevan su crédito dentro de cada demo.'}
 };
 
@@ -919,20 +922,20 @@ $('#cform').addEventListener('submit', async e => {
 const CODE = [
   {name:{en:'Goru Asistente',es:'Goru Asistente'}, type:{en:'RAG assistant · Full-stack',es:'Asistente RAG · Full-stack'},
    desc:{en:'A support assistant that answers only from the studio’s own documents and shows the sources it used. When the documents don’t cover a question, it says so instead of guessing.',es:'Un asistente de atención que responde solo con los documentos del estudio y muestra las fuentes que usó. Si los documentos no cubren una pregunta, lo dice en vez de inventar.'},
-   stack:'React · TypeScript · Node.js/Express · MongoDB Atlas Vector Search · Claude · Docker · GitHub Actions',
+   stack:'React · TypeScript · Node.js/Express · MongoDB Atlas Vector Search · Claude · Docker · GitHub Actions', repo:'https://github.com/gomezluisito10-bot/goru-asistente-rag',
    facts:[[{en:'Tests',es:'Pruebas'},{en:'19 automated tests, plus 2 that run against a real MongoDB in CI',es:'19 pruebas automáticas, más 2 que corren contra un MongoDB real en CI'}],[{en:'Security',es:'Seguridad'},{en:'OWASP measures: security headers, CORS allow-list, rate limits, input validation and prompt-injection defense',es:'Medidas OWASP: cabeceras de seguridad, lista de CORS, límite de peticiones, validación de datos y defensa contra inyección de prompts'}],[{en:'Deploy',es:'Despliegue'},{en:'Docker image and a Google Cloud Run pipeline, ready to publish',es:'Imagen Docker y pipeline a Google Cloud Run, listo para publicar'}]]},
   {name:{en:'n8n workflows',es:'Flujos en n8n'}, type:{en:'Automation · n8n',es:'Automatización · n8n'},
    desc:{en:'Lead intake with AI scoring, a support desk that asks the RAG assistant or hands the case to a person, and a weekly report from monday.com where code computes the numbers and the AI writes the summary.',es:'Captura de contactos con calificación por IA, una mesa de ayuda que consulta al asistente RAG o pasa el caso a una persona, y un reporte semanal desde monday.com donde el código calcula las cifras y la IA redacta el resumen.'},
-   stack:'n8n · monday.com GraphQL · Claude · Docker',
+   stack:'n8n · monday.com GraphQL · Claude · Docker', repo:'https://github.com/gomezluisito10-bot/goru-n8n-automations',
    facts:[[{en:'Tests',es:'Pruebas'},{en:'15 unit tests and 14 end-to-end paths in a real n8n, on every push',es:'15 pruebas unitarias y 14 recorridos completos en un n8n real, en cada push'}],[{en:'Reliability',es:'Confiabilidad'},{en:'No duplicates, retries with backoff and a global error alert that never forwards customer data',es:'Sin duplicados, reintentos con espera y un aviso global de errores que nunca reenvía datos de clientes'}]]},
   {name:{en:'Make version',es:'Versión en Make'}, type:{en:'Automation · Make',es:'Automatización · Make'},
    desc:{en:'The same lead intake as a Make scenario that writes to Google Sheets: shared-key webhook, dedupe, AI classification with guardrails and Break retries on every external call.',es:'La misma captura de contactos como escenario de Make que escribe en Google Sheets: webhook con clave compartida, sin duplicados, clasificación con IA y guardas, y reintentos con Break en cada llamada externa.'},
-   stack:'Make · Google Sheets · Make AI',
+   stack:'Make · Google Sheets · Make AI', repo:'https://github.com/gomezluisito10-bot/goru-n8n-automations/tree/main/make',
    facts:[[{en:'Tests',es:'Pruebas'},{en:'The blueprint is generated from code and checked by 8 unit tests',es:'El blueprint se genera desde código y lo revisan 8 pruebas unitarias'}],[{en:'Status',es:'Estado'},{en:'Final live run inside Make in progress',es:'Prueba final en vivo dentro de Make en curso'}]]}
 ];
 function renderCode(){
   $('#crows').innerHTML = CODE.map(c => `<article class="crow"><div><h3>${esc(L(c.name))}</h3><p class="ck">${esc(L(c.type))}</p></div>
-    <div><p class="cd">${esc(L(c.desc))}</p><p class="cs">${esc(c.stack)}</p></div>
+    <div><p class="cd">${esc(L(c.desc))}</p><p class="cs">${esc(c.stack)}</p><a class="crepo" href="${c.repo}" target="_blank" rel="noopener">${lang === 'es' ? 'Ver el código en GitHub' : 'See the code on GitHub'} ${ICON.arrow}</a></div>
     <dl class="cfacts">${c.facts.map(([a, b]) => `<div><dt>${esc(L(a))}</dt><dd>${esc(L(b))}</dd></div>`).join('')}</dl></article>`).join('');
 }
 
