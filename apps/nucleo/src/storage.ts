@@ -31,7 +31,22 @@ const isEntry = (e: unknown): e is LogEntry =>
   typeof (e as LogEntry).day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test((e as LogEntry).day) &&
   typeof (e as LogEntry).seconds === 'number' && typeof (e as LogEntry).completed === 'boolean';
 
+// A page that embeds the app (the portfolio) can pick its language with ?lang=es or ?lang=en.
+const urlLang = (): Lang | null => {
+  try {
+    const v = new URLSearchParams(globalThis.location?.search ?? '').get('lang');
+    return v === 'es' || v === 'en' ? v : null;
+  } catch { return null; }
+};
+
 export function load(): Saved {
+  const saved = loadStored();
+  const forced = urlLang();
+  if (forced) saved.settings.lang = forced;
+  return saved;
+}
+
+function loadStored(): Saved {
   const base = { settings: defaultSettings(), log: [] as LogEntry[] };
   try {
     const raw = localStorage.getItem(KEY);
