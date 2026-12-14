@@ -13,7 +13,7 @@ const S = {
   startAgain: { es: 'Hacer otra sesión', en: 'Do another session' },
   change: { es: 'Cambiar programa', en: 'Change program' },
   level: { es: 'Nivel', en: 'Level' },
-  aboutMin: { es: 'Unos {n} min', en: 'About {n} min' },
+  aboutMin: { es: 'Cerca de {n} min', en: 'About {n} min' },
   streak: { es: 'Racha', en: 'Streak' },
   days: { es: 'días', en: 'days' },
   day: { es: 'día', en: 'day' },
