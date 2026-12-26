@@ -211,6 +211,7 @@ p,li,dd{text-wrap:pretty}
 .needs a{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.25fr) minmax(0,.75fr) 20px;gap:8px clamp(20px,3.4vw,52px);align-items:center;padding:26px 0;text-decoration:none}
 .needs b{font-size:clamp(21px,2vw,28px);font-weight:500;line-height:1.2;letter-spacing:-.018em;text-wrap:balance;transition:color .2s}
 .needs span{color:var(--ink2)}
+.needs .np b{font:inherit;font-weight:500;letter-spacing:0;color:var(--ink)}
 .needs .np{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
 .needs .np small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
 .needs svg{width:18px;height:18px;color:var(--mut);transition:color .2s}
@@ -596,7 +597,7 @@ matchMedia('(min-width:1021px)').addEventListener('change', () => menu(false));
 
 /* ---------- qué necesita ---------- */
 function renderNeeds(){
-  $('#needs').innerHTML = NEEDS.map(n => `<li><a href="#pricing" data-fam="${n.f}"><b>${esc(L(n.q))}</b><span>${esc(L(n.d))}</span><span class="np">${esc(precio(ITEM[n.i], n.desde))}<small>${n.w}</small></span>${ICON.arrow}</a></li>`).join('');
+  $('#needs').innerHTML = NEEDS.map(n => `<li><a href="#pricing" data-fam="${n.f}"><b>${esc(L(n.q))}</b><span>${esc(L(n.d))}</span><span class="np">${Array.isArray(n.i) ? n.i.map(([id, t]) => `${esc(L(t))} <b>${esc(precio(ITEM[id]))}</b>`).join('<br>') : esc(precio(ITEM[n.i], n.desde))}<small>${n.w}</small></span>${ICON.arrow}</a></li>`).join('');
   $('#bsteps').innerHTML = BIZ.map(([id, d]) => `<li><h3>${esc(L(ITEM[id].n))}</h3><b>${esc(precio(ITEM[id]))}</b><p>${esc(L(d))}</p></li>`).join('');
   $('#qa').innerHTML = QA.map(([q, a]) => `<details><summary>${esc(L(q))}</summary><p>${esc(L(a))}</p></details>`).join('');
 }
