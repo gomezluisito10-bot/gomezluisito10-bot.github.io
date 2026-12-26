@@ -278,7 +278,7 @@ textarea{min-height:84px;resize:vertical}
         </form>
         <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
           <h3>You're booked<span id="d-name"></span>.</h3>
-          <p>The details are in your inbox and the appointment is in our calendar. We will remind you the day before.</p>
+          <p>This is the confirmation a real patient would see.</p>
           <p class="note" id="d-note"></p>
           <button class="btn" type="button" id="again">Book another visit</button>
         </div>
@@ -293,7 +293,7 @@ textarea{min-height:84px;resize:vertical}
         </div>
         <div class="auto">
           <h3>What happens when you confirm</h3>
-          <p class="m">This form is connected to an automation built in Make.</p>
+          <p class="m">In a real project this form runs an automation built in Make. In this demo nothing is sent.</p>
           <ol id="auto">
             <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#d6efe8"/><path d="M10 12h14v12H10zM10 16h14M14 9v5M20 9v5" stroke="#0f766e" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span><b>Added to the clinic calendar</b><span>A Google Calendar event with your treatment and notes.</span></span></li>
             <li><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#d6efe8"/><path d="M9 12h16v11H9zM9 12l8 6 8-6" stroke="#0f766e" stroke-width="2" fill="none" stroke-linejoin="round"/></svg><span><b>Confirmation email</b><span>Date, time, address and a link to the health form.</span></span></li>
@@ -340,7 +340,8 @@ footer .cr{flex-basis:100%;font-size:13px}
 
 <script>
 {
-const WEBHOOK = 'https://hook.us2.make.com/o9k5t1kb40sibe29afo5ehatvkjj67kt';
+// Demo: sin dirección no se envía nada. En un proyecto real va aquí la del cliente.
+const WEBHOOK = '';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -490,12 +491,12 @@ $('#bk').addEventListener('submit', async e => {
     source: 'esmalte-landing', submitted_at: new Date().toISOString()
   });
   let sent = false;
-  try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000); await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body, signal:c.signal}); clearTimeout(t); sent = true; } catch (_) {}
+  try { if (!WEBHOOK) throw 0; const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000); await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body, signal:c.signal}); clearTimeout(t); sent = true; } catch (_) {}
   btn.disabled = false; btn.textContent = 'Confirm appointment';
   $('#appt').classList.add('ok'); $('#a-st').textContent = 'Confirmed';
   document.querySelectorAll('#auto li').forEach((li, i) => setTimeout(() => li.classList.add('lit'), 260 * i));
   $('#d-name').textContent = ', ' + name.split(' ')[0];
-  $('#d-note').textContent = sent ? '' : 'Preview copy: this page cannot send data from here. On the live site the appointment goes into the calendar and the emails go out automatically.';
+  $('#d-note').textContent = sent ? '' : 'Concept demo: nothing was sent or saved. On a real site the appointment goes into the calendar and the emails go out automatically.';
   $('#bk').style.display = 'none'; $('#done').classList.add('show'); $('#done').focus();
 });
 $('#again').addEventListener('click', () => {

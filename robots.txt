@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gomezluisito10-bot.github.io/sitemap.xml

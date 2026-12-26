@@ -272,7 +272,7 @@ textarea{min-height:90px;resize:vertical}
         </form>
         <div class="done" id="done" role="status" aria-live="polite" tabindex="-1">
           <h3>Request received<span id="d-name"></span>.</h3>
-          <p>Check your inbox: your quote and availability are already there. We are holding the room for 48 hours.</p>
+          <p>This is the confirmation a real guest would see.</p>
           <p class="note" id="d-note"></p>
           <button class="btn" type="button" id="again">Plan another stay</button>
         </div>
@@ -292,7 +292,7 @@ textarea{min-height:90px;resize:vertical}
         </div>
         <div class="auto">
           <h3>What happens when you send</h3>
-          <p class="m">This form is connected to an automation built in Make.</p>
+          <p class="m">In a real project this form runs an automation built in Make. In this demo nothing is sent.</p>
           <ol id="auto">
             <li><span><b>Instant reply</b><span>Your quote, availability and a link to pay the deposit.</span></span></li>
             <li><span><b>Saved and shared</b><span>A row in the bookings sheet and a WhatsApp alert to the host.</span></span></li>
@@ -320,7 +320,8 @@ footer .cr{flex-basis:100%;font-size:13px}
 
 <script>
 {
-const WEBHOOK = 'https://hook.us2.make.com/2ipybs7bal527v4l164cwgosr72xluei';
+// Demo: sin dirección no se envía nada. En un proyecto real va aquí la del cliente.
+const WEBHOOK = '';
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -450,12 +451,12 @@ $('#sf').addEventListener('submit', async e => {
     source: 'casa-neblina-landing', submitted_at: new Date().toISOString()
   });
   let sent = false;
-  try { const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000); await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body, signal:c.signal}); clearTimeout(t); sent = true; } catch (_) {}
+  try { if (!WEBHOOK) throw 0; const c = new AbortController(); const t = setTimeout(() => c.abort(), 8000); await fetch(WEBHOOK, {method:'POST', mode:'no-cors', body, signal:c.signal}); clearTimeout(t); sent = true; } catch (_) {}
   btn.disabled = false; btn.textContent = 'Send my request';
   $('#quote').classList.add('ok'); $('#q-st').textContent = 'Held for 48 hours';
   document.querySelectorAll('#auto li').forEach((li, i) => setTimeout(() => li.classList.add('lit'), 260 * i));
   $('#d-name').textContent = ', ' + name.split(' ')[0];
-  $('#d-note').textContent = sent ? '' : 'Preview copy: this page cannot send data from here. On the live site the quote email goes out automatically and the request is saved.';
+  $('#d-note').textContent = sent ? '' : 'Concept demo: nothing was sent or saved. On a real site the quote email goes out automatically and the request is saved.';
   $('#sf').style.display = 'none'; $('#done').classList.add('show'); $('#done').focus();
 });
 $('#again').addEventListener('click', () => {

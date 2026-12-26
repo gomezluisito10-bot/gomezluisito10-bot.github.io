@@ -1,9 +1,19 @@
-# Goru Studio · Web design, automation and AI
+# Goru Studio y Goru Marketing
 
-Website of Goru Studio, a web design, automation and AI studio from San Salvador, El Salvador. CEO: José Luis Gómez Ruano.
+Sitio de GORU: sitios web, marketing y atención con IA desde San Salvador, El Salvador. Fundador y CEO: José Luis Gómez Ruano.
 
-- `index.html`: the portfolio (English with a Spanish toggle; opens in Spanish for Spanish-language browsers)
-- `work/`: the live concept demos (Monte Lumbre, Tizón, Esmalte Dental Studio, Casa Neblina) and the six Veta concept sites
-- `media/`: screen recordings of the demos
+En vivo: https://gomezluisito10-bot.github.io/
 
-The demo businesses and the Veta sites are concept projects. Footage and photos in the demos come from Pexels. Poppins is embedded under the SIL Open Font License.
+| Archivo | Qué es |
+| --- | --- |
+| `index.html` | La página, en español con versión en inglés (`?lang=en`) |
+| `datos/precios.js` | Lista oficial 2027.1. Todos los precios de la página salen de aquí |
+| `datos/contenido.js` | Textos, trabajos, flujos y preguntas en los dos idiomas |
+| `work/` | Demos de concepto: Monte Lumbre, Tizón, Esmalte Dental Studio, Casa Neblina, la app Núcleo y los seis sitios de Veta |
+| `media/` | Grabaciones de las demos, íconos e imagen para compartir |
+
+No necesita compilar. Para verlo en su computadora: `npx serve .` o cualquier servidor de archivos.
+
+El formulario de contacto arma el mensaje y abre WhatsApp. La página no envía ni guarda datos.
+
+Los negocios de las demos, la app Núcleo y los sitios de Veta son proyectos de concepto. Los videos y fotos de las demos son de Pexels. Poppins va incluida bajo la SIL Open Font License.
