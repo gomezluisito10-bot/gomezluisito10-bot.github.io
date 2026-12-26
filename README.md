@@ -12,6 +12,8 @@ En vivo: https://gomezluisito10-bot.github.io/
 | `work/` | Demos de concepto: Monte Lumbre, Tizón, Esmalte Dental Studio, Casa Neblina, la app Núcleo y los seis sitios de Veta |
 | `media/` | Grabaciones de las demos, íconos e imagen para compartir |
 
+Al cambiar un archivo de `datos/`, suba el número de `?v=` con que lo llama `index.html`; así ningún navegador mezcla versiones.
+
 No necesita compilar. Para verlo en su computadora: `npx serve .` o cualquier servidor de archivos.
 
 El formulario de contacto arma el mensaje y abre WhatsApp. La página no envía ni guarda datos.
