@@ -150,8 +150,8 @@ const STEPS = [
   [{en:'Delivery',es:'Entrega'},{en:'You approve, we publish or hand over, and the 30-day warranty starts.',es:'Usted aprueba, publicamos o entregamos y empiezan los 30 días de garantía.'}]
 ];
 const EDU = [
-  [{en:'Digital marketing',es:'Marketing digital'},'Universidad Evangélica de El Salvador (UEES)',0],
+  [{en:'Technical degree in Digital Marketing',es:'Técnico en Marketing Digital'},'Universidad Evangélica de El Salvador (UEES)',0],
   [{en:'Applied artificial intelligence, diploma',es:'Inteligencia artificial aplicada, diplomado'},'Academia PCS',0],
-  [{en:'Artificial intelligence',es:'Inteligencia artificial'},'Platzi',0],
+  [{en:'Master in Artificial Intelligence',es:'Máster en Inteligencia Artificial'},'Platzi',0],
   [{en:'Performance Marketer, Meta Ads',es:'Performance Marketer, Meta Ads'},{en:'Platzi, August 2026',es:'Platzi, agosto de 2026'},1]
 ];
