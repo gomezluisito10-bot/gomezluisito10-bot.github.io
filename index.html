@@ -93,6 +93,7 @@ p,li,dd{text-wrap:pretty}
   <nav class="links" id="mainnav" aria-label="Principal">
     <a class="hide-m" href="#services" data-t="nServ">Servicios</a>
     <a class="hide-m" href="#work" data-t="nWork">Trabajos</a>
+    <a class="hide-m" href="#videos">Videos</a>
     <a class="hide-m" href="#pricing" data-t="nPrice">Precios</a>
     <a class="hide-m" href="#business" data-t="nBiz">Empresas</a>
     <a class="hide-m" href="#about" data-t="nAbout">Nosotros</a>
@@ -104,6 +105,7 @@ p,li,dd{text-wrap:pretty}
 <div class="mmenu" id="mmenu" hidden>
   <a href="#services" data-t="nServ">Servicios</a>
   <a href="#work" data-t="nWork">Trabajos</a>
+  <a href="#videos">Videos</a>
   <a href="#pricing" data-t="nPrice">Precios</a>
   <a href="#business" data-t="nBiz">Empresas</a>
   <a href="#about" data-t="nAbout">Nosotros</a>
@@ -281,6 +283,33 @@ p,li,dd{text-wrap:pretty}
   <div class="wrap">
     <div class="whead"><h2 id="w-title" data-t="wTitle">Trabajos que puede abrir y usar</h2><p class="lede" data-t="wLede">Negocios y una app de concepto que imaginamos, diseñamos y construimos completos, y un agente de ventas hecho para una tienda real. Las reservas, los calendarios, las cotizaciones y los paneles responden.</p></div>
     <div class="stack" id="stack"></div>
+  </div>
+</section>
+
+<style>
+#videos .whead{margin-bottom:36px}
+#videos .whead>div{max-width:26em}
+.vact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+#videos .btn{background:transparent;color:var(--ntext);border-color:var(--nline)}
+#videos .btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.vids{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.vids video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:var(--night2);box-shadow:0 0 0 1px var(--nline)}
+.vctl{display:flex;gap:8px;margin:12px 0 18px}
+.vctl button{font:500 14px/1 Poppins,sans-serif;color:var(--ntext);background:var(--night2);border:1px solid var(--nline);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;transition:border-color .2s,background-color .2s,transform .2s var(--ease)}
+.vctl button:active{transform:scale(.97)}
+.vctl button[aria-pressed=true]{background:var(--ntext);color:var(--night)}
+.vids h3{font-size:22px;letter-spacing:-.015em;margin-bottom:8px}
+.vids p{margin:0;font-size:15px;line-height:1.55;color:#c8c8cc}
+.vids .vp{margin-top:10px;color:var(--nmut)}
+#videos :focus-visible{outline-color:var(--sig)}
+@media (hover:hover) and (pointer:fine){.vctl button:hover,#videos .btn:not(.pri):hover{border-color:var(--ntext)}}
+@media(max-width:980px){.vids{grid-template-columns:repeat(4,min(68vw,300px));overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 16px;scroll-padding-inline:max(5vw,16px);scrollbar-color:#55555c transparent}.vids li{scroll-snap-align:start}}
+</style>
+<section class="band night" id="videos" aria-labelledby="v-title">
+  <div class="wrap">
+    <div class="whead"><h2 id="v-title" data-t="vTitle">Videos de Goru Marketing</h2><div><p class="lede" data-t="vLede">Guion, animación y música hechos por nosotros. Monte Lumbre y Roselú son marcas inventadas para mostrarle cómo trabajamos.</p>
+      <div class="vact"><a class="btn pri" data-wa="video" href="https://wa.me/50379178414" target="_blank" rel="noopener" data-t="vCta">Pedir un video</a><a class="btn" id="vPrices" href="#pricing" data-t="vPrices">Ver precios de video</a></div></div></div>
+    <ul class="vids" id="vids"></ul>
   </div>
 </section>
 
@@ -542,7 +571,7 @@ footer .cr{flex-basis:100%;font-size:13px}
 </footer>
 
 <script src="datos/precios.js?v=2"></script>
-<script src="datos/contenido.js?v=3"></script>
+<script src="datos/contenido.js?v=4"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -574,7 +603,7 @@ function precio(i, desde = i.desde){
 }
 const fill = s => s.replace(/\{(\w+)\}/g, (_, id) => precio(ITEM[id], 0));
 const waURL = txt => 'https://wa.me/' + TEL + '?text=' + encodeURIComponent(txt);
-const HOLA = {hola:{es:'Hola GORU, vi su sitio y quiero información para mi negocio.',en:'Hi GORU, I saw your website and I would like information for my business.'}, diag:{es:'Hola GORU, quiero solicitar un diagnóstico para mi empresa.',en:'Hi GORU, I would like to request an assessment for my company.'}};
+const HOLA = {hola:{es:'Hola GORU, vi su sitio y quiero información para mi negocio.',en:'Hi GORU, I saw your website and I would like information for my business.'}, diag:{es:'Hola GORU, quiero solicitar un diagnóstico para mi empresa.',en:'Hi GORU, I would like to request an assessment for my company.'}, video:{es:'Hola GORU, vi los videos de Goru Marketing y quiero uno para mi negocio.',en:'Hi GORU, I saw the Goru Marketing videos and I would like one for my business.'}};
 
 /* ---------- static text ---------- */
 function applyStatic(){
@@ -825,6 +854,32 @@ function flowFrame(now){
 new ResizeObserver(() => drawFlow()).observe(svg.parentElement);
 new IntersectionObserver(es => es.forEach(e => flowVisible = e.isIntersecting)).observe(svg.parentElement);
 
+/* ---------- videos de Goru Marketing ---------- */
+const vids = $('#vids'), vgOff = new WeakSet();
+const VT = {play:{en:'Play',es:'Reproducir'}, pause:{en:'Pause',es:'Pausar'}, son:{en:'Sound on',es:'Con sonido'}, mute:{en:'Mute',es:'Silenciar'}};
+function renderVids(){
+  vids.innerHTML = VIDEOS.map(v => `<li><video muted playsinline loop preload="none" poster="media/gm-${v.f}.webp" data-src="media/gm-${v.f}.mp4" width="720" height="1280" aria-label="${esc(L(v.alt))}"></video>
+    <div class="vctl"><button type="button" data-v="play"></button><button type="button" data-v="son" aria-pressed="false"></button></div>
+    <h3>${esc(L(v.n))}</h3><p>${esc(L(v.d))}</p><p class="vp">${esc(fill(L(v.p)))}</p></li>`).join('');
+  vids.querySelectorAll('li').forEach(li => {
+    const v = li.querySelector('video'), [bp, bs] = li.querySelectorAll('button'), n = li.querySelector('h3').textContent;
+    const pinta = () => { bp.textContent = L(v.paused ? VT.play : VT.pause); bp.setAttribute('aria-label', bp.textContent + ': ' + n); bs.textContent = L(v.muted ? VT.son : VT.mute); bs.setAttribute('aria-pressed', !v.muted); bs.setAttribute('aria-label', bs.textContent + ': ' + n); };
+    ['play','pause','volumechange'].forEach(t => v.addEventListener(t, pinta)); pinta(); vgIO.observe(v);
+  });
+}
+const vgLoad = v => { if (!v.src) v.src = v.dataset.src; };
+const vgIO = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target;
+  if (e.isIntersecting){ vgLoad(v); if (!reduce && !vgOff.has(v)) v.play().catch(() => {}); } else { v.pause(); v.muted = true; }
+}), {threshold: .5});
+vids.addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  const v = b.closest('li').querySelector('video'); vgLoad(v);
+  if (b.dataset.v === 'play'){ if (v.paused){ vgOff.delete(v); v.play().catch(() => {}); } else { vgOff.add(v); v.pause(); } return; }
+  if (v.muted){ vids.querySelectorAll('video').forEach(o => { if (o !== v) o.muted = true; }); v.muted = false; v.currentTime = 0; vgOff.delete(v); v.play().catch(() => {}); } else v.muted = true;
+});
+$('#vPrices').addEventListener('click', () => setFam('marca'));
+
 /* ---------- precios ---------- */
 let fam = 'web';
 function renderPricing(){
@@ -908,7 +963,7 @@ function renderCode(){
 /* ---------- language ---------- */
 function setLang(l){
   lang = l; try { localStorage.setItem('jlg-lang', l); } catch (_) {}
-  applyStatic(); reelLabel(); fillMarquee(); renderNeeds(); renderWork(); renderTabs(); setFlow(flowK); renderCode(); renderPricing(); renderProcess(); renderAbout(); renderForm();
+  applyStatic(); reelLabel(); fillMarquee(); renderNeeds(); renderWork(); renderVids(); renderTabs(); setFlow(flowK); renderCode(); renderPricing(); renderProcess(); renderAbout(); renderForm();
   chatStarted = false; chatRun++;
 }
 $$('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
@@ -926,7 +981,8 @@ function tick(now){
   if (flowVisible) flowFrame(now);
   const ab = $('#automations').getBoundingClientRect();
   nav.classList.toggle('solid', scrollY > 40);
-  nav.classList.toggle('dark', ab.top < 60 && ab.bottom > 60);
+  const vb = vids.closest('section').getBoundingClientRect();
+  nav.classList.toggle('dark', [ab, vb].some(b => b.top < 60 && b.bottom > 60));
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);

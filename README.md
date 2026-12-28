@@ -10,7 +10,7 @@ En vivo: https://gomezluisito10-bot.github.io/
 | `datos/precios.js` | Lista oficial 2027.1. Todos los precios de la página salen de aquí |
 | `datos/contenido.js` | Textos, trabajos, flujos y preguntas en los dos idiomas |
 | `work/` | Demos de concepto: Monte Lumbre, Tizón, Esmalte Dental Studio, Casa Neblina, la app Núcleo y los seis sitios de Veta |
-| `media/` | Grabaciones de las demos, íconos e imagen para compartir |
+| `media/` | Grabaciones de las demos, las cuatro muestras de video de Goru Marketing (`gm-*`), íconos e imagen para compartir |
 
 Al cambiar un archivo de `datos/`, suba el número de `?v=` con que lo llama `index.html`; así ningún navegador mezcla versiones.
 

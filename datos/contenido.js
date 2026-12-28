@@ -16,6 +16,8 @@ const T = {
   b1:{en:'Our own code, no templates',es:'Código propio, sin plantillas'}, b2:{en:'Prices in plain sight',es:'Precios a la vista'}, b3:{en:'Written proposal',es:'Propuesta por escrito'}, b4:{en:'One page from {landing}',es:'Una página desde {landing}'},
   sTitle:{en:'What do you need solved?',es:'¿Qué necesita resolver?'},
   sLede:{en:'Pick what looks most like your case and you will see the services with their price.',es:'Elija lo que más se parece a su caso y verá los servicios con su precio.'},
+  vTitle:{en:'Videos by Goru Marketing',es:'Videos de Goru Marketing'}, vCta:{en:'Order a video',es:'Pedir un video'}, vPrices:{en:'See video prices',es:'Ver precios de video'},
+  vLede:{en:'Script, animation and music made by us. Monte Lumbre and Roselú are made-up brands that show how we work. The videos are in Spanish.',es:'Guion, animación y música hechos por nosotros. Monte Lumbre y Roselú son marcas inventadas para mostrarle cómo trabajamos.'},
   wTitle:{en:'Work you can open and use',es:'Trabajos que puede abrir y usar'},
   wLede:{en:'Concept businesses and a web app we imagined, designed and built end to end, plus a WhatsApp sales agent made for a real shop. Bookings, calendars, quotes and dashboards all respond.',es:'Negocios y una app de concepto que imaginamos, diseñamos y construimos completos, y un agente de ventas hecho para una tienda real. Las reservas, los calendarios, las cotizaciones y los paneles responden.'},
   aTitle:{en:'The part your visitors never see',es:'La parte que sus visitantes no ven'},
@@ -69,6 +71,13 @@ const QA = [
 ];
 
 /* ---------- data ---------- */
+// Muestras de Goru Marketing: media/gm-{f}.mp4 y su portada .webp
+const VIDEOS = [
+  {f:'anuncio', n:{en:'Short ad',es:'Anuncio corto'}, d:{en:'Twelve seconds that open with a question, show the product and end with a way to order.',es:'Doce segundos que abren con una pregunta, muestran el producto y cierran con cómo pedirlo.'}, p:{en:'Priced by the footage you already have',es:'Precio según las tomas que usted ya tenga'}, alt:{en:'Sample ad for Monte Lumbre, a concept coffee brand',es:'Anuncio de muestra de Monte Lumbre, una marca de café de concepto'}},
+  {f:'producto', n:{en:'3D product',es:'Producto en 3D'}, d:{en:'This can does not exist. We modeled it, lit it and filmed it in 3D.',es:'Esta lata no existe. La modelamos, la iluminamos y la filmamos en 3D.'}, p:{en:'Scene of up to 15 seconds, from {cgi}',es:'Escena de hasta 15 segundos, desde {cgi}'}, alt:{en:'3D scene of a can of Roselú, a made-up hibiscus and lime soda',es:'Escena en 3D de una lata de Roselú, una soda inventada de jamaica con limón'}},
+  {f:'solicitud', n:{en:'Explainer',es:'Video explicativo'}, d:{en:'Fifteen seconds that show how we handle a request, from your message to your approval.',es:'Quince segundos que cuentan cómo atendemos una solicitud, de su mensaje a su aprobación.'}, p:{en:'Up to 45 seconds, {explica45}',es:'Hasta 45 segundos, {explica45}'}, alt:{en:'Explainer about how Goru Studio and Goru Marketing handle a request',es:'Video que explica cómo Goru Studio y Goru Marketing atienden una solicitud'}},
+  {f:'logo', n:{en:'Animated logo',es:'Logo animado'}, d:{en:'Your logo in motion, to open and close every video you post.',es:'Su logotipo en movimiento, para abrir y cerrar cada video que publique.'}, p:{en:'Included in the brand kit, {kit}',es:'Incluido en el kit de marca, {kit}'}, alt:{en:'Goru Marketing animated logo',es:'Logo animado de Goru Marketing'}}
+];
 const PROJECTS = [
   {k:'coffee', slug:'monte-lumbre', url:'montelumbre.coffee', name:'Monte Lumbre Coffee',
    type:{en:'Coffee farm · Landing page',es:'Finca de café · Landing page'},
